@@ -65,3 +65,4 @@ export default function Logo({ className = '', showSubtitle = true, size = 'md' 
     </Link>
   );
 }
+
