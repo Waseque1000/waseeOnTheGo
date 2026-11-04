@@ -25,9 +25,14 @@ export async function generateMetadata({
     };
   }
 
+  const canonicalUrl = `https://waseeonthego.com/blog/${post.slug}`;
+
   return {
     title: `${post.title} — Terra Nova Travel Journal`,
     description: post.excerpt,
+    alternates: {
+      canonical: canonicalUrl,
+    },
     keywords: [
       post.title,
       post.location,
@@ -41,6 +46,7 @@ export async function generateMetadata({
     openGraph: {
       title: `${post.title} | Terra Nova Field Dispatch`,
       description: post.excerpt,
+      url: canonicalUrl,
       images: [
         {
           url: post.coverImage,
@@ -74,5 +80,115 @@ export default async function Page({
     notFound();
   }
 
-  return <SinglePostClient post={post} />;
+  const postUrl = `https://waseeonthego.com/blog/${post.slug}`;
+  const jsonLd = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'BlogPosting',
+        '@id': `${postUrl}/#article`,
+        isPartOf: {
+          '@type': 'WebPage',
+          '@id': postUrl,
+          url: postUrl,
+          name: post.title,
+        },
+        headline: post.title,
+        description: post.excerpt,
+        image: [post.coverImage],
+        datePublished: post.publishedAt,
+        dateModified: post.publishedAt,
+        author: {
+          '@type': 'Person',
+          name: post.author.name,
+          url: 'https://waseeonthego.com/about',
+        },
+        publisher: {
+          '@type': 'Organization',
+          name: 'Terra Nova',
+          url: 'https://waseeonthego.com',
+          logo: {
+            '@type': 'ImageObject',
+            url: 'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=600&q=80',
+          },
+        },
+        mainEntityOfPage: {
+          '@type': 'WebPage',
+          '@id': postUrl,
+        },
+        keywords: `${post.location}, ${post.category}, travel guide, budget, itinerary, packing list`,
+        articleSection: post.category,
+      },
+      {
+        '@type': 'BreadcrumbList',
+        '@id': `${postUrl}/#breadcrumb`,
+        itemListElement: [
+          {
+            '@type': 'ListItem',
+            position: 1,
+            name: 'Home',
+            item: 'https://waseeonthego.com',
+          },
+          {
+            '@type': 'ListItem',
+            position: 2,
+            name: 'Dispatches',
+            item: 'https://waseeonthego.com/blog',
+          },
+          {
+            '@type': 'ListItem',
+            position: 3,
+            name: post.location,
+            item: `https://waseeonthego.com/blog?country=${encodeURIComponent(post.location)}`,
+          },
+          {
+            '@type': 'ListItem',
+            position: 4,
+            name: post.title,
+            item: postUrl,
+          },
+        ],
+      },
+      {
+        '@type': 'FAQPage',
+        '@id': `${postUrl}/#faq`,
+        mainEntity: [
+          {
+            '@type': 'Question',
+            name: `What is the estimated budget for ${post.title.toLowerCase()}?`,
+            acceptedAnswer: {
+              '@type': 'Answer',
+              text: `The estimated travel budget for ${post.location} is approximately ${post.tripSummary?.budget || '$45 - $80/day'} with an ideal duration of ${post.tripSummary?.duration || '10-14 days'}.`,
+            },
+          },
+          {
+            '@type': 'Question',
+            name: `When is the best season to visit ${post.location}?`,
+            acceptedAnswer: {
+              '@type': 'Answer',
+              text: `The recommended travel season for ${post.location} is ${post.tripSummary?.bestSeason || 'May through October'}.`,
+            },
+          },
+          {
+            '@type': 'Question',
+            name: `What is the difficulty rating for travelling in ${post.location}?`,
+            acceptedAnswer: {
+              '@type': 'Answer',
+              text: `The expedition is ranked as ${post.tripSummary?.difficulty || 'Moderate'} difficulty, focusing on ${post.category.toLowerCase()} and slow travel exploration.`,
+            },
+          },
+        ],
+      },
+    ],
+  };
+
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
+      <SinglePostClient post={post} />
+    </>
+  );
 }

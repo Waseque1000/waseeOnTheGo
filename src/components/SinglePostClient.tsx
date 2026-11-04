@@ -151,12 +151,18 @@ export default function SinglePostClient({ post }: { post: Post }) {
         <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-transparent to-transparent" />
 
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-14 w-full">
-          <Link
-            href="/blog"
-            className="inline-flex items-center gap-2 text-xs font-semibold text-white/80 hover:text-white mb-6 transition-colors"
-          >
-            <ArrowLeft className="w-4 h-4" /> Back to Dispatch Index
-          </Link>
+          {/* Breadcrumb Internal Navigation */}
+          <nav aria-label="Breadcrumb" className="mb-6 flex items-center flex-wrap gap-2 text-xs font-medium text-white/80">
+            <Link href="/" className="hover:text-white transition-colors">Home</Link>
+            <span className="text-white/40">/</span>
+            <Link href="/blog" className="hover:text-white transition-colors">Dispatches</Link>
+            <span className="text-white/40">/</span>
+            <Link href={`/blog?country=${encodeURIComponent(post.location)}`} className="hover:text-white text-amber-300 font-semibold transition-colors">
+              {post.location}
+            </Link>
+            <span className="text-white/40">/</span>
+            <span className="text-white/60 line-clamp-1 max-w-[240px] sm:max-w-xs">{post.title}</span>
+          </nav>
 
           <div className="flex flex-wrap items-center gap-2 mb-4">
             <span className="px-3 py-1 rounded-full bg-[var(--primary)] text-white text-xs font-bold uppercase tracking-wider">
