@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
 import { 
   Clock, 
@@ -28,7 +28,7 @@ interface Comment {
 }
 
 export default function SinglePostClient({ post }: { post: Post }) {
-  const [readingProgress, setReadingProgress] = useState(0);
+  const progressBarRef = useRef<HTMLDivElement>(null);
   const [copiedLink, setCopiedLink] = useState(false);
   const [isBookmarked, setIsBookmarked] = useState(false);
   const [comments, setComments] = useState<Comment[]>([
@@ -55,17 +55,53 @@ export default function SinglePostClient({ post }: { post: Post }) {
   // Sibling related posts with relevant context
   const relatedPosts = getRelatedPosts(post.slug, 3);
 
-  // Scroll reading progress
+  // Ultra-smooth, GPU-accelerated reading progress bar with lerp physics (zero React re-renders)
   useEffect(() => {
-    const handleScroll = () => {
-      const totalHeight = document.documentElement.scrollHeight - window.innerHeight;
-      if (totalHeight > 0) {
-        const currentProgress = (window.scrollY / totalHeight) * 100;
-        setReadingProgress(Math.min(100, Math.max(0, currentProgress)));
+    let animationFrameId: number;
+    let targetProgress = 0;
+    let currentProgress = 0;
+    let isRunning = false;
+
+    const animate = () => {
+      // Fluid lerp damping factor (0.22 gives instant responsiveness with velvety deceleration)
+      const diff = targetProgress - currentProgress;
+      currentProgress += diff * 0.22;
+
+      if (progressBarRef.current) {
+        progressBarRef.current.style.transform = `scaleX(${currentProgress})`;
+      }
+
+      if (Math.abs(diff) > 0.0005) {
+        animationFrameId = requestAnimationFrame(animate);
+      } else {
+        currentProgress = targetProgress;
+        if (progressBarRef.current) {
+          progressBarRef.current.style.transform = `scaleX(${currentProgress})`;
+        }
+        isRunning = false;
       }
     };
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
+
+    const handleScroll = () => {
+      const scrollHeight = document.documentElement.scrollHeight - window.innerHeight;
+      targetProgress = scrollHeight > 0 ? Math.min(1, Math.max(0, window.scrollY / scrollHeight)) : 0;
+      if (!isRunning) {
+        isRunning = true;
+        animationFrameId = requestAnimationFrame(animate);
+      }
+    };
+
+    // Calculate initial position on mount
+    handleScroll();
+
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    window.addEventListener('resize', handleScroll, { passive: true });
+
+    return () => {
+      window.removeEventListener('scroll', handleScroll);
+      window.removeEventListener('resize', handleScroll);
+      cancelAnimationFrame(animationFrameId);
+    };
   }, []);
 
   const handleShare = () => {
@@ -96,10 +132,11 @@ export default function SinglePostClient({ post }: { post: Post }) {
   return (
     <div className="w-full -mt-20">
       {/* Reading Progress Indicator */}
-      <div className="fixed top-0 left-0 right-0 z-50 h-1 bg-transparent">
+      <div className="fixed top-0 left-0 right-0 z-[60] h-[3px] bg-black/5 dark:bg-white/5 pointer-events-none">
         <div
-          className="h-full bg-[var(--primary)] transition-all duration-150 ease-out"
-          style={{ width: `${readingProgress}%` }}
+          ref={progressBarRef}
+          className="h-full w-full bg-[var(--primary)] origin-left will-change-transform shadow-[0_0_8px_rgba(184,80,48,0.5)]"
+          style={{ transform: 'scaleX(0)' }}
         />
       </div>
 
