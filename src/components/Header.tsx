@@ -56,8 +56,8 @@ export default function Header() {
                   key={link.href}
                   href={link.href}
                   className={`px-5 py-2 rounded-full text-sm font-medium transition-all duration-200 ${isActive
-                      ? 'bg-[var(--primary)] text-white shadow-sm'
-                      : 'text-[var(--on-surface-variant)] hover:text-[var(--on-surface)] hover:bg-[var(--surface-container)]'
+                    ? 'bg-[var(--primary)] text-white shadow-sm'
+                    : 'text-[var(--on-surface-variant)] hover:text-[var(--on-surface)] hover:bg-[var(--surface-container)]'
                     }`}
                 >
                   {link.label}
@@ -145,8 +145,8 @@ export default function Header() {
                 href={link.href}
                 onClick={() => setMobileMenuOpen(false)}
                 className={`block py-2 text-base font-medium ${pathname === link.href
-                    ? 'text-[var(--primary)] font-bold'
-                    : 'text-[var(--on-surface)]'
+                  ? 'text-[var(--primary)] font-bold'
+                  : 'text-[var(--on-surface)]'
                   }`}
               >
                 {link.label}

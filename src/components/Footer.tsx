@@ -1,84 +1,15 @@
 'use client';
 
-import React, { useState } from 'react';
+import React from 'react';
 import Link from 'next/link';
-import { Compass, Mail, CheckCircle2, ArrowRight } from 'lucide-react';
-import confetti from 'canvas-confetti';
+import { Compass } from 'lucide-react';
 
 export default function Footer() {
-  const [email, setEmail] = useState('');
-  const [subscribed, setSubscribed] = useState(false);
-
-  const handleSubscribe = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!email || !email.includes('@')) return;
-
-    setSubscribed(true);
-    try {
-      confetti({
-        particleCount: 80,
-        spread: 60,
-        origin: { y: 0.85 },
-        colors: ['#9d3e1a', '#e07a52', '#1b4958', '#ffdcc4']
-      });
-    } catch {
-      // ignore
-    }
-  };
-
   return (
     <footer className="bg-[var(--surface-container-high)] text-[var(--on-surface)] border-t border-[var(--outline-variant)]/30 mt-24">
-      {/* Newsletter Block */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-        <div className="relative rounded-3xl p-8 md:p-12 bg-gradient-to-br from-[var(--surface-container-low)] to-[var(--surface-container)] border border-[var(--outline-variant)]/30 overflow-hidden shadow-lg">
-          <div className="absolute top-0 right-0 -mr-16 -mt-16 w-80 h-80 rounded-full bg-[var(--primary)]/10 blur-3xl pointer-events-none" />
-          <div className="relative z-10 max-w-2xl">
-            <span className="text-xs uppercase tracking-widest text-[var(--primary)] font-bold">
-              Dispatch Transmission
-            </span>
-            <h3 className="font-serif text-3xl sm:text-4xl font-bold mt-2 text-[var(--on-surface)]">
-              Receive Unhurried Field Dispatches
-            </h3>
-            <p className="mt-3 text-sm sm:text-base text-[var(--on-surface-variant)] leading-relaxed font-light">
-              Sent once a month on the full moon. Long-form journals, high-altitude photo essays, unfiltered route maps, and zero sponsored fluff.
-            </p>
-
-            {subscribed ? (
-              <div className="mt-6 flex items-center gap-3 p-4 rounded-xl bg-[var(--surface-container-lowest)] border border-emerald-500/30 text-emerald-800">
-                <CheckCircle2 className="w-5 h-5 shrink-0" />
-                <span className="text-sm font-medium">
-                  Welcome to the expedition circle. Your first dispatch is en route.
-                </span>
-              </div>
-            ) : (
-              <form onSubmit={handleSubscribe} className="mt-6 flex flex-col sm:flex-row gap-3">
-                <div className="relative flex-1">
-                  <Mail className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-[var(--outline)]" />
-                  <input
-                    type="email"
-                    required
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                    placeholder="Enter your personal email address..."
-                    className="w-full pl-12 pr-4 py-3.5 rounded-full bg-[var(--surface)] text-[var(--on-surface)] border border-[var(--outline-variant)]/40 focus:outline-none focus:ring-2 focus:ring-[var(--primary)] text-sm"
-                  />
-                </div>
-                <button
-                  type="submit"
-                  className="px-8 py-3.5 rounded-full bg-[var(--primary)] hover:bg-[var(--primary-container)] text-white font-medium text-sm transition-all shadow-md hover:-translate-y-0.5 flex items-center justify-center gap-2 shrink-0"
-                >
-                  Join Field Circle <ArrowRight className="w-4 h-4" />
-                </button>
-              </form>
-            )}
-            <p className="text-[11px] text-[var(--outline)] mt-3">
-              We respect your privacy. No trackers, one-click unsubscribe at any time.
-            </p>
-          </div>
-        </div>
-
         {/* Links & Colophon */}
-        <div className="mt-16 grid grid-cols-1 md:grid-cols-4 gap-10">
+        <div className="grid grid-cols-1 md:grid-cols-4 gap-10">
           <div className="md:col-span-2 space-y-4">
             <Link href="/" className="flex items-center gap-3">
               <div className="w-9 h-9 rounded-full bg-[var(--primary)] text-white flex items-center justify-center">
