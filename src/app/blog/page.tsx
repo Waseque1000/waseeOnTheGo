@@ -17,21 +17,22 @@ import {
 import { BLOG_POSTS } from '@/data/travelData';
 
 const ALL_CATEGORIES = ['All', 'Mountains', 'Coastal', 'Ancient Cities', 'Wild Expeditions', 'Food & Culture'];
-const ALL_REGIONS = ['All', 'Europe', 'Asia', 'South America', 'Africa', 'North America'];
+const ALL_REGIONS = ['All', 'Europe', 'Asia', 'South America', 'Africa', 'North America', 'Oceania'];
 
 const ALL_COUNTRIES = [
   'All Countries',
-  'Albania', 'Argentina', 'Austria', 'Balkans', 'Belgium', 'Bosnia & Herzegovina',
+  'Albania', 'Argentina', 'Australia', 'Austria', 'Balkans', 'Belgium', 'Bosnia & Herzegovina',
   'Brazil', 'Bulgaria', 'Cambodia', 'Canada', 'Chile', 'Colombia', 'Costa Rica',
-  'Croatia', 'Cuba', 'Cyprus', 'Czechia', 'Denmark', 'Egypt', 'Finland', 'Georgia',
-  'Greece', 'Hungary', 'Iceland', 'India', 'Indonesia', 'Jordan', 'Kosovo',
-  'Luxembourg', 'Malaysia', 'Mexico', 'Mongolia', 'Montenegro', 'Morocco',
-  'Nepal', 'Netherlands', 'North Macedonia', 'Norway', 'Peru', 'Philippines',
-  'Poland', 'Portugal', 'Romania', 'Slovakia', 'Sri Lanka', 'Sweden',
-  'Switzerland', 'Taiwan', 'Turkey', 'UAE', 'USA', 'Uzbekistan'
+  'Croatia', 'Cuba', 'Cyprus', 'Czechia', 'Denmark', 'Egypt', 'Finland', 'France',
+  'Georgia', 'Greece', 'Hungary', 'Iceland', 'India', 'Indonesia', 'Italy', 'Japan',
+  'Jordan', 'Kosovo', 'Luxembourg', 'Malaysia', 'Mexico', 'Mongolia', 'Montenegro',
+  'Morocco', 'Nepal', 'Netherlands', 'New Zealand', 'North Macedonia', 'Norway',
+  'Peru', 'Philippines', 'Poland', 'Portugal', 'Romania', 'Slovakia', 'South Korea',
+  'Spain', 'Sri Lanka', 'Sweden', 'Switzerland', 'Taiwan', 'Thailand', 'Turkey',
+  'UAE', 'USA', 'United Kingdom', 'Uzbekistan', 'Vietnam'
 ];
 
-const POSTS_PER_PAGE = 24;
+const POSTS_PER_PAGE = 200;
 
 export default function BlogListingPage() {
   const searchParams = useSearchParams();
@@ -409,7 +410,7 @@ return (
                                           disabled={currentPage === 1}
                                           className="px-5 py-2.5 rounded-full bg-[var(--surface-container)] hover:bg-[var(--surface-container-high)] text-[var(--on-surface)] border border-[var(--outline-variant)]/30 text-xs font-semibold disabled:opacity-40 disabled:cursor-not-allowed flex items-center gap-2"
                                         >
-                                          <ChevronLeft className="w-4 h-4" /> Previous 24 Dispatches
+                                          <ChevronLeft className="w-4 h-4" /> Previous 200 Posts
                                         </button>
 
                                         <div className="flex items-center gap-1 text-xs">
@@ -459,7 +460,7 @@ return (
                                           disabled={currentPage === totalPages}
                                           className="px-5 py-2.5 rounded-full bg-[var(--primary)] hover:bg-[var(--primary-container)] text-white text-xs font-semibold disabled:opacity-40 disabled:cursor-not-allowed flex items-center gap-2 shadow-xs"
                                         >
-                                          Next 24 Dispatches <ChevronRight className="w-4 h-4" />
+                                          Next 200 Posts <ChevronRight className="w-4 h-4" />
                                         </button>
                                       </div>
                                     )}

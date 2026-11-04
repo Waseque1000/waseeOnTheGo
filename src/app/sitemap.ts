@@ -1,0 +1,43 @@
+import { MetadataRoute } from 'next';
+import { BLOG_POSTS, DESTINATIONS } from '@/data/travelData';
+
+export default function sitemap(): MetadataRoute.Sitemap {
+  const baseUrl = 'https://waseeonthego.com';
+
+  const staticPages: MetadataRoute.Sitemap = [
+    {
+      url: baseUrl,
+      lastModified: new Date('2026-11-04'),
+      changeFrequency: 'daily',
+      priority: 1.0,
+    },
+    {
+      url: `${baseUrl}/blog`,
+      lastModified: new Date('2026-11-04'),
+      changeFrequency: 'daily',
+      priority: 0.9,
+    },
+    {
+      url: `${baseUrl}/destinations`,
+      lastModified: new Date('2026-11-04'),
+      changeFrequency: 'weekly',
+      priority: 0.8,
+    },
+    {
+      url: `${baseUrl}/about`,
+      lastModified: new Date('2026-11-04'),
+      changeFrequency: 'monthly',
+      priority: 0.7,
+    },
+  ];
+
+  const postPages: MetadataRoute.Sitemap = BLOG_POSTS.map((post) => ({
+    url: `${baseUrl}/blog/${post.slug}`,
+    lastModified: new Date('2026-11-04'),
+    changeFrequency: 'monthly',
+    priority: post.featured ? 0.8 : 0.6,
+  }));
+
+  return [...staticPages, ...postPages];
+}
+

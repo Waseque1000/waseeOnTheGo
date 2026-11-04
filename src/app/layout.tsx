@@ -19,15 +19,17 @@ const dmSans = DM_Sans({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://waseeonthego.com"),
   title: "Terra Nova — Expeditions & Dispatches | Modern Travel Journal",
   description: "A wanderlust-inspired, modern documentary travel monograph by Elena Rostova. Stories from the edge of wonder, slow travel guides, and visual essays across six continents.",
   keywords: ["travel blog", "wanderlust", "expeditions", "photojournalism", "slow travel", "mountains", "alps", "patagonia", "kyoto"],
   openGraph: {
     title: "Terra Nova — Expeditions & Dispatches",
     description: "Stories from the edge of wonder. Immersive dispatches, slow travel guides, and visual essays.",
+    url: "https://waseeonthego.com",
     type: "website",
     locale: "en_US",
-    siteName: "Terra Nova",
+    siteName: "Terra Nova — Wasee on the Go",
   },
 };
 

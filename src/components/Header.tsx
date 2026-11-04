@@ -80,21 +80,6 @@ export default function Header() {
               </span>
             </button>
 
-            {/* Author Avatar Pill */}
-            <Link
-              href="/about"
-              className="hidden sm:flex items-center gap-2 pl-1 pr-3 py-1 rounded-full bg-[var(--surface-container-low)] hover:ring-2 hover:ring-[var(--primary)] transition-all"
-            >
-              <img
-                src="https://lh3.googleusercontent.com/aida-public/AB6AXuDdOIeXvUVrnRANTRwQ2zCM-pw4ujgYG28CkHORYxsMcxWAMf8kMnub1yVbKyd50olHQoNzDF6zmWnU1WmwHBOg4rPoPAz-5L5OLJqnL--wI_DYX15sYRMMvzcSRG2YMFmLra7wFv1aKcZT0wftoOkbdl0Y0tHv48T6_DtU1JnGgtO9K_nVj0nHnc9X3XcaUGiaTBsEFc1WbAbSaj5oSHnevObe264aLOa0xyV36RNN"
-                alt="Elena Rostova"
-                className="w-7 h-7 rounded-full object-cover"
-              />
-              <span className="text-xs font-medium text-[var(--on-surface)]">
-                Elena
-              </span>
-            </Link>
-
             {/* Mobile menu button */}
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
