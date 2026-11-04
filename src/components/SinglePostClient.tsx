@@ -2,15 +2,15 @@
 
 import React, { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
-import { 
-  Clock, 
-  MapPin, 
-  Share2, 
-  Bookmark, 
-  Camera, 
-  ArrowLeft, 
-  MessageSquare, 
-  Send, 
+import {
+  Clock,
+  MapPin,
+  Share2,
+  Bookmark,
+  Camera,
+  ArrowLeft,
+  MessageSquare,
+  Send,
   ThumbsUp,
   ArrowRight,
   Globe,
