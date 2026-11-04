@@ -21,14 +21,14 @@ export async function generateMetadata({
 
   if (!post) {
     return {
-      title: 'Dispatch Not Found — Terra Nova',
+      title: 'Dispatch Not Found — WaseeOnTheGo',
     };
   }
 
   const canonicalUrl = `https://waseeonthego.com/blog/${post.slug}`;
 
   return {
-    title: `${post.title} — Terra Nova Travel Journal`,
+    title: `${post.title} — WaseeOnTheGo Travel Journal`,
     description: post.excerpt,
     alternates: {
       canonical: canonicalUrl,
@@ -44,7 +44,7 @@ export async function generateMetadata({
       'packing list'
     ],
     openGraph: {
-      title: `${post.title} | Terra Nova Field Dispatch`,
+      title: `${post.title} | WaseeOnTheGo Field Dispatch`,
       description: post.excerpt,
       url: canonicalUrl,
       images: [
@@ -105,11 +105,11 @@ export default async function Page({
         },
         publisher: {
           '@type': 'Organization',
-          name: 'Terra Nova',
+          name: 'WaseeOnTheGo',
           url: 'https://waseeonthego.com',
           logo: {
             '@type': 'ImageObject',
-            url: 'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=600&q=80',
+            url: 'https://waseeonthego.com/icon.svg',
           },
         },
         mainEntityOfPage: {

@@ -94,7 +94,7 @@ export default function AboutClient() {
               For over twelve years, I have lived out of a 45-liter canvas pack, traveling by foot, mule, cargo vessel, and regional train. As an independent documentary photojournalist, my goal is to peel back the gloss of commercial travel influencer culture to illuminate the quiet truths of remote communities, ancient geological frontiers, and slow craft traditions.
             </p>
             <p className="text-sm sm:text-base text-[var(--on-surface-variant)] leading-relaxed font-light">
-              Terra Nova was conceived in a stone mountain hut in the Italian Dolomites during an autumn blizzard. It remains 100% independent, zero-sponsored, and dedicated to transparent budgeting, ethical environmentalism, and high-fidelity storytelling.
+              WaseeOnTheGo was conceived in a stone mountain hut in the Italian Dolomites during an autumn blizzard. It remains 100% independent, zero-sponsored, and dedicated to transparent budgeting, ethical environmentalism, and high-fidelity storytelling.
             </p>
           </div>
 

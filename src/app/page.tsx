@@ -3,12 +3,13 @@ import type { Metadata } from 'next';
 import HomeClient from '@/components/HomeClient';
 
 export const metadata: Metadata = {
-  title: 'Terra Nova — Expeditions & Dispatches | Modern Travel Journal',
+  title: 'WaseeOnTheGo — Modern Travel Blog, Expeditions & Field Guides',
   description: 'A wanderlust-inspired, documentary travel blog. Explore 1,170+ slow travel guides, detailed budget breakdowns, and backpacking itineraries across six continents.',
   alternates: {
     canonical: 'https://waseeonthego.com',
   },
   keywords: [
+    'WaseeOnTheGo',
     'travel blog',
     'slow travel',
     'travel dispatches',
@@ -20,7 +21,7 @@ export const metadata: Metadata = {
     'things to do'
   ],
   openGraph: {
-    title: 'Terra Nova — Expeditions & Dispatches | Modern Travel Journal',
+    title: 'WaseeOnTheGo — Modern Travel Blog, Expeditions & Field Guides',
     description: 'Immersive dispatches, slow travel guides, and visual essays from six continents.',
     url: 'https://waseeonthego.com',
     type: 'website',
@@ -29,7 +30,7 @@ export const metadata: Metadata = {
         url: 'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1200&q=80',
         width: 1200,
         height: 630,
-        alt: 'Terra Nova Travel Monograph',
+        alt: 'WaseeOnTheGo Travel Journal',
       },
     ],
   },

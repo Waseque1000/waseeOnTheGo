@@ -3,7 +3,8 @@
 import React, { useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Compass, Search, Menu, X } from 'lucide-react';
+import { Search, Menu, X } from 'lucide-react';
+import Logo from '@/components/Logo';
 
 export default function Header() {
   const pathname = usePathname();
@@ -30,19 +31,7 @@ export default function Header() {
       <header className="fixed top-0 left-0 right-0 z-50 glass-light border-b border-[var(--outline-variant)]/20 shadow-xs">
         <div className="h-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4">
           {/* Logo */}
-          <Link href="/" className="flex items-center gap-3 group">
-            <div className="w-10 h-10 rounded-full bg-[var(--primary)] text-white flex items-center justify-center shadow-md transition-transform duration-300 group-hover:scale-105">
-              <Compass className="w-5 h-5 text-white animate-[spin_12s_linear_infinite]" />
-            </div>
-            <div className="flex flex-col">
-              <span className="font-serif text-2xl font-bold leading-tight tracking-tight text-[var(--on-surface)]">
-                Terra Nova
-              </span>
-              <span className="text-[10px] uppercase font-bold tracking-widest text-[var(--primary)]">
-                Expeditions & Dispatches
-              </span>
-            </div>
-          </Link>
+          <Logo />
 
           {/* Desktop Nav */}
           <nav className="hidden md:flex items-center gap-1 p-1.5 rounded-full bg-[var(--surface-container-low)] border border-[var(--outline-variant)]/30">

@@ -112,7 +112,7 @@ return (
         Complete Field Archive ({BLOG_POSTS.length} Dispatches)
       </span>
       <h1 className="font-serif text-4xl sm:text-5xl font-bold text-[var(--on-surface)] tracking-tight">
-        The Terra Nova Journal & Field Directory
+        The WaseeOnTheGo Field Journal & Directory
       </h1>
         <p className="mt-3 text-base sm:text-lg text-[var(--on-surface-variant)] max-w-3xl font-light">
           Browse through all {BLOG_POSTS.length} verified travel guides, itineraries, transit maps, and budget calculators across 38 countries.

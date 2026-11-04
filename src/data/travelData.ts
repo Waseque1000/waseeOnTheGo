@@ -255,9 +255,9 @@ export const TIMELINE_EVENTS = [
   },
   {
     year: "2023",
-    title: "Terra Nova Monograph & Field Journal Launch",
+    title: "WaseeOnTheGo Field Journal Launch",
     location: "Worldwide",
-    description: "Founded Terra Nova as an independent, reader-supported field journal committed to slow journalism, honest budgets, and ethical travel."
+    description: "Founded WaseeOnTheGo as an independent, reader-supported field journal committed to slow journalism, honest budgets, and ethical travel."
   },
   {
     year: "2026",

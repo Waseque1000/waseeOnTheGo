@@ -20,7 +20,7 @@ export const metadata: Metadata = {
     'road trip itineraries'
   ],
   openGraph: {
-    title: 'Travel Dispatches & Field Guides — Terra Nova',
+    title: 'Travel Dispatches & Field Guides — WaseeOnTheGo',
     description: 'Explore 1,170+ authentic slow travel guides, detailed budget breakdowns, and backpacking itineraries across 60+ countries.',
     url: 'https://waseeonthego.com/blog',
     type: 'website',
@@ -29,13 +29,13 @@ export const metadata: Metadata = {
         url: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=80',
         width: 1200,
         height: 630,
-        alt: 'Terra Nova Travel Dispatches & Guides',
+        alt: 'WaseeOnTheGo Travel Dispatches & Guides',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Travel Dispatches & Field Guides — Terra Nova',
+    title: 'Travel Dispatches & Field Guides — WaseeOnTheGo',
     description: 'Explore 1,170+ authentic slow travel guides, detailed budget breakdowns, and backpacking itineraries.',
     images: ['https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=80'],
   },
@@ -45,12 +45,12 @@ export default function BlogPage() {
   const collectionJsonLd = {
     '@context': 'https://schema.org',
     '@type': 'CollectionPage',
-    name: 'Travel Dispatches, Itineraries & Budget Guides — Terra Nova',
+    name: 'Travel Dispatches, Itineraries & Budget Guides — WaseeOnTheGo',
     description: 'Explore 1,170+ authentic slow travel guides, detailed budget breakdowns, and backpacking itineraries across 60+ countries.',
     url: 'https://waseeonthego.com/blog',
     isPartOf: {
       '@type': 'WebSite',
-      name: 'Terra Nova',
+      name: 'WaseeOnTheGo',
       url: 'https://waseeonthego.com',
     },
     breadcrumb: {

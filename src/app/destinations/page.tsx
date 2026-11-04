@@ -19,7 +19,7 @@ export const metadata: Metadata = {
     'southeast asia itineraries'
   ],
   openGraph: {
-    title: 'Global Expedition Map & Travel Destinations — Terra Nova',
+    title: 'Global Expedition Map & Travel Destinations — WaseeOnTheGo',
     description: 'Interactive world map and directory of surveyed destinations with live GPS telemetry, field briefs, and dispatches.',
     url: 'https://waseeonthego.com/destinations',
     type: 'website',
@@ -28,13 +28,13 @@ export const metadata: Metadata = {
         url: 'https://images.unsplash.com/photo-1516483638261-f4dbaf036963?auto=format&fit=crop&w=1200&q=80',
         width: 1200,
         height: 630,
-        alt: 'Terra Nova Global Expedition Destinations Map',
+        alt: 'WaseeOnTheGo Global Expedition Destinations Map',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Global Expedition Map & Travel Destinations — Terra Nova',
+    title: 'Global Expedition Map & Travel Destinations — WaseeOnTheGo',
     description: 'Interactive world map and directory of surveyed destinations with live GPS telemetry, field briefs, and dispatches.',
     images: ['https://images.unsplash.com/photo-1516483638261-f4dbaf036963?auto=format&fit=crop&w=1200&q=80'],
   },
@@ -44,7 +44,7 @@ export default function DestinationsPage() {
   const destinationJsonLd = {
     '@context': 'https://schema.org',
     '@type': 'Place',
-    name: 'Terra Nova Travel Destinations Directory',
+    name: 'WaseeOnTheGo Travel Destinations Directory',
     description: 'Comprehensive directory and interactive map of 48+ surveyed global travel destinations.',
     url: 'https://waseeonthego.com/destinations',
   };

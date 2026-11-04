@@ -552,7 +552,7 @@ export default function HomeClient() {
           <div className="relative w-full max-w-4xl bg-[var(--surface)] rounded-3xl overflow-hidden shadow-2xl border border-white/20">
             <div className="p-4 bg-[var(--surface-container-high)] flex items-center justify-between border-b border-[var(--outline-variant)]/20">
               <span className="font-serif font-bold text-sm text-[var(--on-surface)]">
-                Terra Nova: 2026 Himalayan & Mediterranean Expedition Reel
+                WaseeOnTheGo: 2026 Himalayan & Mediterranean Expedition Reel
               </span>
               <button
                 onClick={() => setIsVideoModalOpen(false)}

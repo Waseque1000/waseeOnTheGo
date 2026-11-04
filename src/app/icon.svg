@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <defs>
+    <linearGradient id="badge-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#d86a45"/>
+      <stop offset="50%" stop-color="#b85030"/>
+      <stop offset="100%" stop-color="#8f371c"/>
+    </linearGradient>
+    <linearGradient id="accent-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffd59e"/>
+      <stop offset="100%" stop-color="#f59e0b"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Background circular badge -->
+  <rect width="512" height="512" rx="128" fill="url(#badge-grad)"/>
+
+  <!-- Compass Ring Accent -->
+  <circle cx="256" cy="256" r="215" stroke="rgba(255,255,255,0.22)" stroke-width="4" stroke-dasharray="10 12"/>
+  
+  <!-- Compass Cardinal Markers -->
+  <line x1="256" y1="52" x2="256" y2="72" stroke="url(#accent-grad)" stroke-width="8" stroke-linecap="round"/>
+  <line x1="256" y1="440" x2="256" y2="460" stroke="rgba(255,255,255,0.4)" stroke-width="6" stroke-linecap="round"/>
+  <line x1="52" y1="256" x2="72" y2="256" stroke="rgba(255,255,255,0.4)" stroke-width="6" stroke-linecap="round"/>
+  <line x1="440" y1="256" x2="460" y2="256" stroke="rgba(255,255,255,0.4)" stroke-width="6" stroke-linecap="round"/>
+
+  <!-- North Navigator Star -->
+  <path d="M 256 86 L 261 106 L 281 111 L 261 116 L 256 136 L 251 116 L 231 111 L 251 106 Z" fill="url(#accent-grad)"/>
+
+  <!-- Bold Geometric Wasee "W" Monogram (Twin Expedition Peaks) -->
+  <path d="M 116 172 
+           L 184 366 
+           L 256 228 
+           L 328 366 
+           L 396 172 
+           L 348 172 
+           L 302 302 
+           L 256 202 
+           L 210 302 
+           L 164 172 Z" 
+        fill="#ffffff"/>
+
+  <!-- Adventurous Journey Trail Arc -->
+  <path d="M 144 398 Q 256 434 368 398" 
+        stroke="url(#accent-grad)" 
+        stroke-width="12" 
+        stroke-linecap="round"/>
+</svg>
