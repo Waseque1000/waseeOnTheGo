@@ -123,6 +123,24 @@ export function getRelatedPosts(currentSlug: string, count = 3): Post[] {
   return [...sameCountry, ...sameCategory].slice(0, count);
 }
 
+export function getClusterPosts(location: string, currentSlug: string, count = 6): Post[] {
+  return BLOG_POSTS.filter(
+    (p) => p.location.toLowerCase() === location.toLowerCase() && p.slug !== currentSlug
+  ).slice(0, count);
+}
+
+export function getPrevNextPosts(currentSlug: string): { prev?: Post; next?: Post; totalInCluster: number } {
+  const current = postBySlugMap.get(currentSlug);
+  if (!current) return { totalInCluster: 0 };
+  const sameCountry = BLOG_POSTS.filter((p) => p.location.toLowerCase() === current.location.toLowerCase());
+  const index = sameCountry.findIndex((p) => p.slug === currentSlug);
+  return {
+    prev: index > 0 ? sameCountry[index - 1] : undefined,
+    next: index < sameCountry.length - 1 ? sameCountry[index + 1] : undefined,
+    totalInCluster: sameCountry.length,
+  };
+}
+
 export const DESTINATIONS: Destination[] = [
   {
     id: "albania-riviera",

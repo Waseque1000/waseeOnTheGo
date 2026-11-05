@@ -16,7 +16,7 @@ import {
   Globe,
   Sparkles
 } from 'lucide-react';
-import { Post, getRelatedPosts } from '@/data/travelData';
+import { Post, getRelatedPosts, getClusterPosts, getPrevNextPosts } from '@/data/travelData';
 
 interface Comment {
   id: string;
@@ -54,6 +54,8 @@ export default function SinglePostClient({ post }: { post: Post }) {
 
   // Sibling related posts with relevant context
   const relatedPosts = getRelatedPosts(post.slug, 3);
+  const clusterPosts = getClusterPosts(post.location, post.slug, 6);
+  const { prev: prevPost, next: nextPost, totalInCluster } = getPrevNextPosts(post.slug);
 
   // Ultra-smooth, GPU-accelerated reading progress bar with lerp physics (zero React re-renders)
   useEffect(() => {
@@ -252,6 +254,35 @@ export default function SinglePostClient({ post }: { post: Post }) {
                 </ul>
               </div>
 
+              {/* Cluster Sister Guides in Sidebar */}
+              {clusterPosts.length > 0 && (
+                <div className="p-5 rounded-2xl bg-[var(--surface-container-low)] border border-[var(--outline-variant)]/20 space-y-3">
+                  <div className="flex items-center justify-between">
+                    <span className="text-[10px] uppercase font-bold tracking-wider text-[var(--primary)]">
+                      {post.location} Cluster
+                    </span>
+                    <span className="text-[10px] text-[var(--outline)] font-mono">{totalInCluster} Guides</span>
+                  </div>
+                  <div className="space-y-2">
+                    {clusterPosts.slice(0, 4).map((cp) => (
+                      <Link
+                        key={cp.id}
+                        href={`/blog/${cp.slug}`}
+                        className="block text-xs text-[var(--on-surface)] hover:text-[var(--primary)] transition-colors line-clamp-2 leading-snug py-1 border-b border-[var(--outline-variant)]/10 last:border-0"
+                      >
+                        • {cp.title}
+                      </Link>
+                    ))}
+                  </div>
+                  <Link
+                    href={`/blog?country=${encodeURIComponent(post.location)}`}
+                    className="text-[11px] font-bold text-[var(--primary)] hover:underline inline-flex items-center gap-1 pt-1"
+                  >
+                    All {post.location} Guides <ArrowRight className="w-3 h-3" />
+                  </Link>
+                </div>
+              )}
+
               {post.cameraExif && (
                 <div className="p-5 rounded-2xl bg-[var(--surface-container-low)] border border-[var(--outline-variant)]/20 text-xs">
                   <div className="flex items-center gap-2 text-[var(--primary)] font-bold mb-2">
@@ -282,9 +313,37 @@ export default function SinglePostClient({ post }: { post: Post }) {
               )}
 
               {post.content && post.content.map((paragraph, idx) => (
-                <p key={idx} className="text-base sm:text-lg text-[var(--on-surface-variant)] leading-relaxed font-light mb-6">
-                  {paragraph}
-                </p>
+                <React.Fragment key={idx}>
+                  <p className="text-base sm:text-lg text-[var(--on-surface-variant)] leading-relaxed font-light mb-6">
+                    {paragraph}
+                  </p>
+                  {idx === 1 && clusterPosts.length > 0 && (
+                    <aside className="my-8 p-5 sm:p-6 rounded-2xl bg-[var(--surface-container-low)] border-l-4 border-[var(--primary)] shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4 not-prose">
+                      <div className="flex items-center gap-3.5">
+                        <div className="w-12 h-12 rounded-xl overflow-hidden shrink-0 relative bg-[var(--surface-container)]">
+                          <img src={clusterPosts[0].coverImage} alt={clusterPosts[0].title} className="w-full h-full object-cover" />
+                        </div>
+                        <div>
+                          <span className="text-[10px] uppercase font-bold tracking-wider text-[var(--primary)] block">
+                            Essential Companion Guide
+                          </span>
+                          <Link href={`/blog/${clusterPosts[0].slug}`} className="text-sm font-serif font-bold text-[var(--on-surface)] hover:text-[var(--primary)] transition-colors line-clamp-1">
+                            {clusterPosts[0].title}
+                          </Link>
+                          <span className="text-[11px] text-[var(--outline)] block">
+                            {clusterPosts[0].location} • {clusterPosts[0].readTime}
+                          </span>
+                        </div>
+                      </div>
+                      <Link
+                        href={`/blog/${clusterPosts[0].slug}`}
+                        className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[var(--surface-container)] hover:bg-[var(--primary)] hover:text-white text-xs font-semibold text-[var(--on-surface)] transition-all shrink-0"
+                      >
+                        Read Guide <ArrowRight className="w-3.5 h-3.5" />
+                      </Link>
+                    </aside>
+                  )}
+                </React.Fragment>
               ))}
             </div>
 
@@ -388,37 +447,82 @@ export default function SinglePostClient({ post }: { post: Post }) {
             )}
 
             {/* Embedded Interlinking Hub */}
-            <div id="interlinks-section" className="p-6 sm:p-8 rounded-3xl bg-amber-500/5 border border-amber-500/20 space-y-4">
-              <div className="flex items-center gap-2 text-amber-700">
-                <Globe className="w-5 h-5" />
-                <span className="text-xs font-bold uppercase tracking-wider">
-                  Connected Expedition Dispatches
-                </span>
+            <div id="interlinks-section" className="p-6 sm:p-8 rounded-3xl bg-amber-500/5 border border-amber-500/20 space-y-6">
+              <div className="flex items-center justify-between flex-wrap gap-2">
+                <div className="flex items-center gap-2 text-amber-800 dark:text-amber-300">
+                  <Globe className="w-5 h-5 text-[var(--primary)]" />
+                  <span className="text-xs font-bold uppercase tracking-wider">
+                    {post.location} Expedition Cluster ({totalInCluster} Dispatches)
+                  </span>
+                </div>
+                <Link
+                  href={`/blog?country=${encodeURIComponent(post.location)}`}
+                  className="text-xs font-bold text-[var(--primary)] hover:underline flex items-center gap-1"
+                >
+                  View All {post.location} Guides ({totalInCluster}) <ArrowRight className="w-3 h-3" />
+                </Link>
               </div>
-              <p className="text-xs sm:text-sm text-[var(--on-surface-variant)]">
-                Planning your trip to <strong>{post.location}</strong>? Explore these cross-referenced guides covering itineraries, budget calculators, and local culinary traditions:
+
+              <p className="text-xs sm:text-sm text-[var(--on-surface-variant)] leading-relaxed">
+                Planning an overland route or deep dive through <strong>{post.location}</strong>? Explore these cross-referenced field guides covering route budgets, local transit, where to stay, and hidden gems:
               </p>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
-                <Link
-                  href={`/blog?search=${encodeURIComponent(post.location)}`}
-                  className="p-3.5 rounded-xl bg-[var(--surface)] border border-[var(--outline-variant)]/20 hover:border-[var(--primary)] flex items-center justify-between group transition-all"
-                >
-                  <span className="text-xs font-semibold text-[var(--on-surface)] group-hover:text-[var(--primary)]">
-                    All {post.location} Field Dispatches
-                  </span>
-                  <ArrowRight className="w-3.5 h-3.5 text-[var(--primary)] group-hover:translate-x-1 transition-transform" />
-                </Link>
-                <Link
-                  href={`/blog?category=${encodeURIComponent(post.category)}`}
-                  className="p-3.5 rounded-xl bg-[var(--surface)] border border-[var(--outline-variant)]/20 hover:border-[var(--primary)] flex items-center justify-between group transition-all"
-                >
-                  <span className="text-xs font-semibold text-[var(--on-surface)] group-hover:text-[var(--primary)]">
-                    More in {post.category}
-                  </span>
-                  <ArrowRight className="w-3.5 h-3.5 text-[var(--primary)] group-hover:translate-x-1 transition-transform" />
-                </Link>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 pt-1">
+                {(clusterPosts.length > 0 ? clusterPosts : relatedPosts).map((item) => (
+                  <Link
+                    key={item.id}
+                    href={`/blog/${item.slug}`}
+                    className="p-4 rounded-2xl bg-[var(--surface)] border border-[var(--outline-variant)]/20 hover:border-[var(--primary)] hover:shadow-md flex flex-col justify-between group transition-all"
+                  >
+                    <div>
+                      <div className="flex items-center justify-between text-[10px] text-[var(--outline)] mb-2">
+                        <span className="font-bold text-[var(--primary)] uppercase tracking-wider">{item.category}</span>
+                        <span>{item.readTime}</span>
+                      </div>
+                      <h4 className="font-serif text-sm font-bold text-[var(--on-surface)] group-hover:text-[var(--primary)] transition-colors line-clamp-2 leading-snug">
+                        {item.title}
+                      </h4>
+                    </div>
+                    <div className="mt-3 pt-2 border-t border-[var(--outline-variant)]/10 flex items-center justify-between text-[11px] font-semibold text-[var(--primary)]">
+                      <span>Read Dispatch</span>
+                      <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
+                    </div>
+                  </Link>
+                ))}
               </div>
             </div>
+
+            {/* Sequential Cluster Navigation */}
+            {(prevPost || nextPost) && (
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+                {prevPost ? (
+                  <Link
+                    href={`/blog/${prevPost.slug}`}
+                    className="p-5 rounded-2xl bg-[var(--surface-container-low)] border border-[var(--outline-variant)]/20 hover:border-[var(--primary)] group transition-all flex flex-col justify-between"
+                  >
+                    <span className="text-[10px] uppercase font-bold tracking-widest text-[var(--outline)] flex items-center gap-1 mb-1">
+                      <ArrowLeft className="w-3 h-3 group-hover:-translate-x-1 transition-transform" /> Previous in {post.location}
+                    </span>
+                    <span className="font-serif text-sm sm:text-base font-bold text-[var(--on-surface)] group-hover:text-[var(--primary)] transition-colors line-clamp-2">
+                      {prevPost.title}
+                    </span>
+                  </Link>
+                ) : <div />}
+                {nextPost ? (
+                  <Link
+                    href={`/blog/${nextPost.slug}`}
+                    className="p-5 rounded-2xl bg-[var(--surface-container-low)] border border-[var(--outline-variant)]/20 hover:border-[var(--primary)] group transition-all flex flex-col justify-between text-right sm:text-right"
+                  >
+                    <span className="text-[10px] uppercase font-bold tracking-widest text-[var(--outline)] flex items-center justify-end gap-1 mb-1">
+                      Next in {post.location} <ArrowRight className="w-3 h-3 group-hover:translate-x-1 transition-transform" />
+                    </span>
+                    <span className="font-serif text-sm sm:text-base font-bold text-[var(--on-surface)] group-hover:text-[var(--primary)] transition-colors line-clamp-2">
+                      {nextPost.title}
+                    </span>
+                  </Link>
+                ) : <div />}
+              </div>
+            )}
 
             {/* Photo Gallery */}
             {post.gallery && post.gallery.length > 0 && (

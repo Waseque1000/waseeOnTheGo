@@ -287,6 +287,25 @@ export default function DestinationsClient() {
                       ))}
                     </ul>
                   </div>
+
+                  {/* Featured Cluster Field Guides (Internal Linking) */}
+                  <div className="mt-4 pt-4 border-t border-[var(--outline-variant)]/20 space-y-1.5">
+                    <span className="text-[11px] font-bold uppercase tracking-wider text-[var(--primary)] block">
+                      Featured Field Guides
+                    </span>
+                    <div className="space-y-1.5">
+                      {BLOG_POSTS.filter((p) => p.location.toLowerCase().includes(dest.country.toLowerCase())).slice(0, 2).map((guide) => (
+                        <Link
+                          key={guide.id}
+                          href={`/blog/${guide.slug}`}
+                          className="text-xs text-[var(--on-surface)] hover:text-[var(--primary)] transition-colors flex items-center justify-between group/link py-0.5"
+                        >
+                          <span className="line-clamp-1">→ {guide.title}</span>
+                          <ArrowRight className="w-3 h-3 text-[var(--outline)] group-hover/link:text-[var(--primary)] group-hover/link:translate-x-0.5 transition-all shrink-0 ml-1" />
+                        </Link>
+                      ))}
+                    </div>
+                  </div>
                 </div>
 
                 {/* Footer link to destination specific posts */}
