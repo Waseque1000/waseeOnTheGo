@@ -1,0 +1,21 @@
+# WaseeOnTheGo — Modern Travel Blog & Expedition Dispatches
+> Independent slow travel monograph, authentic field itineraries, and transparent budget guides across 60+ countries.
+
+- Website: https://waseeonthego.com
+- Sitemap: https://waseeonthego.com/sitemap.xml
+- RSS Feed: https://waseeonthego.com/feed.xml
+- Author: Wasee (Documentary Photojournalist & Traveler)
+
+## Core Destination Clusters & Guides
+- Albania Travel Guides: https://waseeonthego.com/blog/cost-to-travel-in-albania-for-two-weeks
+- Iceland Ring Road Itinerary: https://waseeonthego.com/blog/iceland-ring-road-10-day-itinerary-budget
+- Kyoto Slow Travel Guide: https://waseeonthego.com/blog/kyoto-slow-travel-guide-hidden-temples-zen-gardens
+- Patagonia W-Trek Guide: https://waseeonthego.com/blog/patagonia-w-trek-planning-guide-torres-del-paine
+- Dolomites Road Trip Guide: https://waseeonthego.com/blog/dolomites-road-trip-photography-spots-rifugio-hikes
+- Faroe Islands Logistics Guide: https://waseeonthego.com/blog/faroe-islands-travel-guide-logistics-ferries-cliffs
+- Norway Lofoten Islands Guide: https://waseeonthego.com/blog/norway-lofoten-islands-road-trip-rorbuer-cabins
+- New Zealand South Island Campervan Guide: https://waseeonthego.com/blog/new-zealand-south-island-campervan-route-14-days
+- Banff & Jasper National Parks: https://waseeonthego.com/blog/banff-and-jasper-national-parks-canadian-rockies-guide
+- Slovenia Hidden Gems: https://waseeonthego.com/blog/slovenia-hidden-gems-lake-bohinj-soca-valley-julian-alps
+- Global Destination Directory: https://waseeonthego.com/destinations
+

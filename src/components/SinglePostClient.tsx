@@ -14,7 +14,9 @@ import {
   ThumbsUp,
   ArrowRight,
   Globe,
-  Sparkles
+  Sparkles,
+  Copy,
+  Check
 } from 'lucide-react';
 import { Post, getRelatedPosts, getClusterPosts, getPrevNextPosts } from '@/data/travelData';
 
@@ -106,11 +108,29 @@ export default function SinglePostClient({ post }: { post: Post }) {
     };
   }, []);
 
-  const handleShare = () => {
-    if (navigator.clipboard) {
+  const [sharePopoverOpen, setSharePopoverOpen] = useState(false);
+
+  const copyToClipboard = () => {
+    if (typeof window !== 'undefined' && navigator.clipboard) {
       navigator.clipboard.writeText(window.location.href);
       setCopiedLink(true);
       setTimeout(() => setCopiedLink(false), 2500);
+    }
+  };
+
+  const handleShare = () => {
+    if (typeof navigator !== 'undefined' && navigator.share) {
+      navigator
+        .share({
+          title: post.title,
+          text: post.excerpt,
+          url: window.location.href,
+        })
+        .catch(() => {
+          setSharePopoverOpen((prev) => !prev);
+        });
+    } else {
+      setSharePopoverOpen((prev) => !prev);
     }
   };
 
@@ -567,6 +587,110 @@ export default function SinglePostClient({ post }: { post: Post }) {
                 <p className="text-sm text-[var(--on-surface-variant)] leading-relaxed font-light">
                   {post.author.bio}
                 </p>
+              </div>
+            </div>
+
+            {/* Social Share & Off-Page Virality Hub */}
+            <div className="p-8 rounded-3xl bg-[var(--surface-container-low)] border border-[var(--outline-variant)]/30 space-y-5">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div>
+                  <span className="text-xs uppercase font-bold tracking-widest text-[var(--primary)] block">
+                    Spread The Trail
+                  </span>
+                  <h4 className="font-serif text-2xl font-bold text-[var(--on-surface)]">
+                    Share this Field Dispatch
+                  </h4>
+                </div>
+                <span className="text-xs text-[var(--on-surface-variant)] max-w-xs">
+                  Help independent wanderers find unfiltered travel data.
+                </span>
+              </div>
+
+              <div className="grid grid-cols-2 sm:grid-cols-5 gap-3 pt-2">
+                {/* Pinterest */}
+                <a
+                  href={`https://pinterest.com/pin/create/button/?url=${encodeURIComponent(
+                    `https://waseeonthego.com/blog/${post.slug}`
+                  )}&media=${encodeURIComponent(
+                    post.coverImage
+                  )}&description=${encodeURIComponent(
+                    `${post.title} — Comprehensive travel guide and honest cost audit by WaseeOnTheGo.`
+                  )}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center justify-center gap-2 py-3 px-4 rounded-2xl bg-[#E60023] hover:bg-[#ad081b] text-white text-xs font-semibold transition-all shadow-xs hover:shadow-md"
+                >
+                  <svg className="w-4 h-4 fill-current shrink-0" viewBox="0 0 24 24">
+                    <path d="M12 0C5.373 0 0 5.372 0 12c0 5.084 3.163 9.426 7.627 11.174-.105-.949-.2-2.405.042-3.441.218-.937 1.407-5.965 1.407-5.965s-.359-.719-.359-1.782c0-1.668.967-2.914 2.171-2.914 1.023 0 1.518.769 1.518 1.69 0 1.029-.655 2.568-.994 3.995-.283 1.194.599 2.169 1.777 2.169 2.133 0 3.772-2.249 3.772-5.495 0-2.873-2.064-4.882-5.012-4.882-3.414 0-5.418 2.561-5.418 5.207 0 1.031.397 2.138.893 2.738.098.119.112.224.083.345-.09.375-.291 1.199-.334 1.357-.053.225-.172.271-.401.165-1.495-.69-2.433-2.878-2.433-4.646 0-3.776 2.748-7.252 7.92-7.252 4.158 0 7.392 2.967 7.392 6.923 0 4.135-2.607 7.462-6.233 7.462-1.214 0-2.354-.629-2.758-1.379l-.749 2.848c-.269 1.045-1.004 2.352-1.498 3.146 1.123.345 2.306.535 3.538.535 6.627 0 12-5.373 12-12 0-6.628-5.373-12-12-12z" />
+                  </svg>
+                  <span>Pin It</span>
+                </a>
+
+                {/* Reddit */}
+                <a
+                  href={`https://www.reddit.com/submit?url=${encodeURIComponent(
+                    `https://waseeonthego.com/blog/${post.slug}`
+                  )}&title=${encodeURIComponent(
+                    `${post.title} [Itinerary & Cost Audit]`
+                  )}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center justify-center gap-2 py-3 px-4 rounded-2xl bg-[#FF4500] hover:bg-[#d63a00] text-white text-xs font-semibold transition-all shadow-xs hover:shadow-md"
+                >
+                  <svg className="w-4 h-4 fill-current shrink-0" viewBox="0 0 24 24">
+                    <path d="M12 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0zm5.01 4.744c.688 0 1.25.561 1.25 1.249a1.25 1.25 0 0 1-2.498.056l-2.597-.547-.8 3.747c1.824.07 3.48.632 4.674 1.488.308-.309.73-.491 1.207-.491.968 0 1.754.786 1.754 1.754 0 .716-.435 1.333-1.01 1.614a3.111 3.111 0 0 1 .042.52c0 2.694-3.13 4.87-7.004 4.87-3.874 0-7.004-2.176-7.004-4.87 0-.183.015-.366.043-.534A1.748 1.748 0 0 1 4.028 12c0-.968.786-1.754 1.754-1.754.463 0 .898.196 1.207.49 1.207-.883 2.878-1.43 4.744-1.487l.885-4.182a.342.342 0 0 1 .14-.197.35.35 0 0 1 .238-.042l2.906.617a1.214 1.214 0 0 1 1.108-.702zM9.25 12C8.561 12 8 12.562 8 13.25c0 .687.561 1.248 1.25 1.248.687 0 1.248-.561 1.248-1.249 0-.688-.561-1.249-1.249-1.249zm5.5 0c-.687 0-1.248.561-1.248 1.25 0 .687.561 1.248 1.249 1.248.688 0 1.249-.561 1.249-1.249 0-.687-.562-1.249-1.25-1.249zm-5.466 3.99a.327.327 0 0 0-.231.094.33.33 0 0 0 0 .463c.842.842 2.484.913 2.961.913.477 0 2.105-.056 2.961-.913a.361.361 0 0 0 .029-.463.33.33 0 0 0-.464 0c-.547.533-1.684.73-2.512.73-.828 0-1.979-.196-2.512-.73a.326.326 0 0 0-.232-.095z" />
+                  </svg>
+                  <span>Reddit</span>
+                </a>
+
+                {/* X / Twitter */}
+                <a
+                  href={`https://twitter.com/intent/tweet?text=${encodeURIComponent(
+                    `${post.title}`
+                  )}&url=${encodeURIComponent(
+                    `https://waseeonthego.com/blog/${post.slug}`
+                  )}&via=waseeonthego&hashtags=travel,wanderlust`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center justify-center gap-2 py-3 px-4 rounded-2xl bg-black hover:bg-neutral-800 text-white text-xs font-semibold transition-all shadow-xs hover:shadow-md"
+                >
+                  <svg className="w-3.5 h-3.5 fill-current shrink-0" viewBox="0 0 24 24">
+                    <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 24.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+                  </svg>
+                  <span>Post</span>
+                </a>
+
+                {/* WhatsApp */}
+                <a
+                  href={`https://api.whatsapp.com/send?text=${encodeURIComponent(
+                    `${post.title} https://waseeonthego.com/blog/${post.slug}`
+                  )}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center justify-center gap-2 py-3 px-4 rounded-2xl bg-[#25D366] hover:bg-[#1faa4b] text-white text-xs font-semibold transition-all shadow-xs hover:shadow-md"
+                >
+                  <MessageSquare className="w-4 h-4 shrink-0" />
+                  <span>WhatsApp</span>
+                </a>
+
+                {/* Copy Link */}
+                <button
+                  type="button"
+                  onClick={copyToClipboard}
+                  className="col-span-2 sm:col-span-1 flex items-center justify-center gap-2 py-3 px-4 rounded-2xl bg-[var(--surface-container)] hover:bg-[var(--surface-container-high)] text-[var(--on-surface)] text-xs font-semibold transition-all border border-[var(--outline-variant)]/30 shadow-xs"
+                >
+                  {copiedLink ? (
+                    <>
+                      <Check className="w-4 h-4 text-emerald-500" />
+                      <span className="text-emerald-600 font-bold">Copied!</span>
+                    </>
+                  ) : (
+                    <>
+                      <Copy className="w-4 h-4 text-[var(--primary)]" />
+                      <span>Copy Link</span>
+                    </>
+                  )}
+                </button>
               </div>
             </div>
 

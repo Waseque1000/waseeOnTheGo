@@ -21,7 +21,7 @@ const HERO_SLIDES = [
     id: 1,
     title: "Stories from the",
     highlight: "Edge of Wonder",
-    subtitle: "Immersive dispatches, slow travel guides, and visual essays from six continents by documentary photojournalist Elena Rostova.",
+    subtitle: "Immersive dispatches, slow travel guides, and visual essays from six continents by documentary traveler and photographer Wasee.",
     location: "Tre Cime di Lavaredo, Italy • 46.6187° N, 12.2996° E",
     dispatch: "Field Dispatch #148",
     name: "01 Dolomites",
@@ -245,18 +245,18 @@ export default function HomeClient() {
           <div className="flex items-center gap-4 shrink-0 relative z-10">
             <div className="flex -space-x-3">
               <img
-                src="https://lh3.googleusercontent.com/aida-public/AB6AXuDdOIeXvUVrnRANTRwQ2zCM-pw4ujgYG28CkHORYxsMcxWAMf8kMnub1yVbKyd50olHQoNzDF6zmWnU1WmwHBOg4rPoPAz-5L5OLJqnL--wI_DYX15sYRMMvzcSRG2YMFmLra7wFv1aKcZT0wftoOkbdl0Y0tHv48T6_DtU1JnGgtO9K_nVj0nHnc9X3XcaUGiaTBsEFc1WbAbSaj5oSHnevObe264aLOa0xyV36RNN"
-                alt="Elena"
+                src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=400&q=80"
+                alt="Wasee"
                 className="w-12 h-12 rounded-full object-cover ring-2 ring-[var(--surface)]"
               />
               <img
-                src="https://lh3.googleusercontent.com/aida-public/AB6AXuBdTa6PLsy0PY5T1N_BKCEBbaqb6BxJ2vLjiL8IPOk6Vv-6xrSdtTCVKMFooty9cy1k0dNokgOm86C37KPGAe2BN05SoMmTYY8QkmKuyEd-moEVFGC1aMmfQ_A7Rm2eMvInEwoboKIWjxzd4p7YWUChvRqL_ApzKeCCgSz1VqOO1XJ61qdTZAJhxdGMfZc-c2BRoiC368knLO61CL6ZLX61h-h2q2lPCygSGtAFWFe"
+                src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=400&q=80"
                 alt="Contributor"
                 className="w-12 h-12 rounded-full object-cover ring-2 ring-[var(--surface)]"
               />
             </div>
             <div>
-              <span className="block text-sm font-bold text-[var(--on-surface)]">Elena Rostova & Fellows</span>
+              <span className="block text-sm font-bold text-[var(--on-surface)]">Wasee & Fellows</span>
               <span className="block text-xs text-[var(--on-surface-variant)]">Currently scouting: Annapurna Sanctuary</span>
             </div>
           </div>

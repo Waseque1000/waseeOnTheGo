@@ -95,6 +95,13 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${playfair.variable} ${dmSans.variable} antialiased`}>
       <head>
+        <link
+          rel="alternate"
+          type="application/rss+xml"
+          title="WaseeOnTheGo RSS Feed"
+          href="/feed.xml"
+        />
+
         {/* Google tag (gtag.js) */}
         <script
           async

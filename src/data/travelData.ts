@@ -78,13 +78,13 @@ export interface Destination {
 }
 
 export const CURRENT_AUTHOR: Author = {
-  name: "Elena Rostova",
-  role: "Chief Field Dispatcher & Photojournalist",
-  bio: "Documentary photographer and slow travel author documenting fragile cultures, high-altitude geology, and remote communities across 6 continents for over a decade.",
-  avatar: "https://lh3.googleusercontent.com/aida-public/AB6AXuDdOIeXvUVrnRANTRwQ2zCM-pw4ujgYG28CkHORYxsMcxWAMf8kMnub1yVbKyd50olHQoNzDF6zmWnU1WmwHBOg4rPoPAz-5L5OLJqnL--wI_DYX15sYRMMvzcSRG2YMFmLra7wFv1aKcZT0wftoOkbdl0Y0tHv48T6_DtU1JnGgtO9K_nVj0nHnc9X3XcaUGiaTBsEFc1WbAbSaj5oSHnevObe264aLOa0xyV36RNN",
+  name: "Wasee",
+  role: "Founder, Solo Explorer & Visual Storyteller",
+  bio: "Solo traveler, visual storyteller, and documentary photographer wandering off-grid trails across 6 continents. Sharing authentic itineraries, honest cost breakdowns, and slow-travel dispatches.",
+  avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=400&q=80",
   socials: {
-    instagram: "https://instagram.com",
-    twitter: "https://twitter.com",
+    instagram: "https://instagram.com/waseeonthego",
+    twitter: "https://twitter.com/waseeonthego",
     website: "https://waseeonthego.com"
   }
 };

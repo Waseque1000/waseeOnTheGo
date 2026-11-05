@@ -85,7 +85,7 @@ export default function AboutClient() {
               About the Photojournalist & Traveler
             </span>
             <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold text-[var(--on-surface)] tracking-tight leading-none">
-              Elena Rostova
+              Wasee
             </h1>
             <p className="font-serif text-xl sm:text-2xl text-[var(--primary)] font-normal italic">
               &ldquo;Travel is not the consumption of geography, but an unhurried pilgrimage toward empathy.&rdquo;
@@ -102,7 +102,7 @@ export default function AboutClient() {
             <div className="relative mx-auto max-w-sm rounded-3xl overflow-hidden shadow-2xl ring-4 ring-white/20 aspect-3/4">
               <img
                 src={CURRENT_AUTHOR.avatar}
-                alt="Elena Rostova in field"
+                alt="Wasee in field"
                 className="w-full h-full object-cover"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent flex flex-col justify-end p-6 text-white">
@@ -216,7 +216,7 @@ export default function AboutClient() {
             Direct Transmissions
           </span>
           <h2 className="font-serif text-3xl font-bold text-[var(--on-surface)]">
-            Dispatch a Note to Elena
+            Dispatch a Note to Wasee
           </h2>
           <p className="text-xs sm:text-sm text-[var(--on-surface-variant)] mt-2">
             Inquiries regarding photo assignments, monograph rights, speaking engagements, or remote trail coordination.
