@@ -167,6 +167,10 @@ export default function SinglePostClient({ post }: { post: Post }) {
         <img
           src={post.coverImage}
           alt={post.title}
+          width={1200}
+          height={675}
+          loading="eager"
+          fetchPriority="high"
           className="absolute inset-0 w-full h-full object-cover object-center"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/40 to-black/20" />

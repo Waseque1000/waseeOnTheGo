@@ -20,6 +20,14 @@ export interface Post {
   subtitle: string;
   excerpt: string;
   coverImage: string;
+  imageSourceUrl?: string;
+  imageAttribution?: string;
+  imageLicense?: string;
+  imageLicenseUrl?: string;
+  bingSearchQuery?: string;
+  imageWidth?: number;
+  imageHeight?: number;
+  imageHash?: string;
   category: 'Mountains' | 'Coastal' | 'Ancient Cities' | 'Wild Expeditions' | 'Food & Culture' | 'Adventure';
   region: 'Europe' | 'Asia' | 'South America' | 'Africa' | 'North America' | 'Oceania';
   location: string;
