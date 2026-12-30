@@ -3,6 +3,7 @@
 import React from 'react';
 import Link from 'next/link';
 import Logo from '@/components/Logo';
+import BannerAd320x50 from '@/components/BannerAd320x50';
 
 export default function Footer() {
   return (
@@ -47,7 +48,11 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="mt-12 pt-8 border-t border-[var(--outline-variant)]/20 flex flex-col sm:flex-row items-center justify-between text-xs text-[var(--outline)] gap-4">
+        <div className="mt-10 pt-6 border-t border-[var(--outline-variant)]/20">
+          <BannerAd320x50 />
+        </div>
+
+        <div className="mt-6 pt-6 border-t border-[var(--outline-variant)]/20 flex flex-col sm:flex-row items-center justify-between text-xs text-[var(--outline)] gap-4">
           <p>© 2026 WaseeOnTheGo. All rights reserved.</p>
           <div className="flex items-center gap-6">
             <span>Ethical Tourism Pledge</span>
