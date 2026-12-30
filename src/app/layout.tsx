@@ -102,6 +102,14 @@ export default function RootLayout({
           href="/feed.xml"
         />
 
+        {/* Google AdSense */}
+        <meta name="google-adsense-account" content="ca-pub-5309951566661761" />
+        <script
+          async
+          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5309951566661761"
+          crossOrigin="anonymous"
+        />
+
         {/* Google tag (gtag.js) */}
         <script
           async
