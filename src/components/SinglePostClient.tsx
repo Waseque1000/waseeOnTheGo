@@ -19,6 +19,7 @@ import {
   Check
 } from 'lucide-react';
 import { Post, getRelatedPosts, getClusterPosts, getPrevNextPosts } from '@/data/travelData';
+import BannerAd320x50 from '@/components/BannerAd320x50';
 
 interface Comment {
   id: string;
@@ -369,6 +370,14 @@ export default function SinglePostClient({ post }: { post: Post }) {
                   )}
                 </React.Fragment>
               ))}
+            </div>
+
+            {/* In-Article Adsterra 320x50 Banner (Contained away from Navbar) */}
+            <div className="my-4 p-4 rounded-2xl bg-[var(--surface-container-low)] border border-[var(--outline-variant)]/20 flex flex-col items-center">
+              <span className="text-[10px] uppercase tracking-widest text-[var(--outline)] mb-1">
+                Sponsored
+              </span>
+              <BannerAd320x50 />
             </div>
 
             {post.tripSummary && (

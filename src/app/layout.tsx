@@ -110,18 +110,6 @@ export default function RootLayout({
           crossOrigin="anonymous"
         />
 
-        {/* Abscloud Ad Script */}
-        <script
-          data-cfasync="false"
-          src="https://abscloud.org/1/739b1f6aab56a976846b47b1c7b55fa5"
-        />
-
-        {/* Bauval Ad Script */}
-        <script
-          data-cfasync="false"
-          src="https://bauval.org/14/df8744490ee9aace147b4238b6e30d4e"
-        />
-
         {/* Google tag (gtag.js) */}
         <script
           async
