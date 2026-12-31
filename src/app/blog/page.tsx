@@ -32,13 +32,21 @@ export async function generateMetadata({
     title = `Search: ${search} — WaseeOnTheGo Travel Dispatches`;
   }
 
+  const hasFilterParams =
+    Boolean(country) ||
+    Boolean(category) ||
+    Boolean(search) ||
+    pageNum > 1;
+
   return {
     title,
     description,
     alternates: {
       canonical: 'https://waseeonthego.com/blog',
     },
-    ...(search ? { robots: { index: false, follow: true } } : {}),
+    ...(hasFilterParams
+      ? { robots: { index: false, follow: true } }
+      : { robots: { index: true, follow: true } }),
     keywords: [
       'travel blog directory',
       'travel itineraries',

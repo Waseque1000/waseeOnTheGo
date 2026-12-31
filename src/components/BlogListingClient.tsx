@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useMemo } from 'react';
+import React, { useMemo, useState } from 'react';
 import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
 import {
@@ -37,12 +37,12 @@ const POSTS_PER_PAGE = 200;
 export default function BlogListingClient() {
   const searchParams = useSearchParams();
   const initialCategory = searchParams.get('category') || 'All';
+  const initialCountry = searchParams.get('country') || 'All Countries';
   const initialSearch = searchParams.get('search') || '';
-
   const [search, setSearch] = useState(initialSearch);
   const [selectedCategory, setSelectedCategory] = useState(initialCategory);
   const [selectedRegion, setSelectedRegion] = useState('All');
-  const [selectedCountry, setSelectedCountry] = useState('All Countries');
+  const [selectedCountry, setSelectedCountry] = useState(initialCountry);
   const [sortBy, setSortBy] = useState<'newest' | 'title' | 'readTime'>('newest');
   const [savedPosts, setSavedPosts] = useState<string[]>([]);
   const [currentPage, setCurrentPage] = useState(1);

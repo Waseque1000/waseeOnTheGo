@@ -178,7 +178,7 @@ export default function DestinationsClient() {
                 Best window: <strong>{activePin.bestSeason}</strong>
               </span>
               <Link
-                href={`/blog?search=${encodeURIComponent(activePin.country)}`}
+                href={`/blog?country=${encodeURIComponent(activePin.country)}`}
                 className="font-bold text-[var(--primary)] hover:underline flex items-center gap-1"
               >
                 Browse Posts <ArrowRight className="w-3 h-3" />
