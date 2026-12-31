@@ -7,19 +7,19 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const staticPages: MetadataRoute.Sitemap = [
     {
       url: baseUrl,
-      lastModified: new Date('2026-11-04'),
+      lastModified: new Date('2026-12-31'),
       changeFrequency: 'daily',
       priority: 1.0,
     },
     {
       url: `${baseUrl}/blog`,
-      lastModified: new Date('2026-11-04'),
+      lastModified: new Date('2026-12-31'),
       changeFrequency: 'daily',
       priority: 0.9,
     },
     {
       url: `${baseUrl}/destinations`,
-      lastModified: new Date('2026-11-04'),
+      lastModified: new Date('2026-12-31'),
       changeFrequency: 'weekly',
       priority: 0.8,
     },
@@ -43,12 +43,19 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
   ];
 
-  const postPages: MetadataRoute.Sitemap = BLOG_POSTS.map((post) => ({
-    url: `${baseUrl}/blog/${post.slug}`,
-    lastModified: new Date('2026-11-04'),
-    changeFrequency: 'monthly',
-    priority: post.featured ? 0.8 : 0.6,
-  }));
+  const postPages: MetadataRoute.Sitemap = BLOG_POSTS.map((post) => {
+    const parsedDate = post.publishedAt ? new Date(post.publishedAt) : null;
+    const lastMod =
+      parsedDate && !Number.isNaN(parsedDate.getTime())
+        ? parsedDate
+        : new Date('2026-12-31');
+    return {
+      url: `${baseUrl}/blog/${post.slug}`,
+      lastModified: lastMod,
+      changeFrequency: 'monthly',
+      priority: post.featured ? 0.8 : 0.6,
+    };
+  });
 
   return [...staticPages, ...postPages];
 }
