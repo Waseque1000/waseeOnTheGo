@@ -1,5 +1,5 @@
 import { MetadataRoute } from 'next';
-import { BLOG_POSTS, DESTINATIONS } from '@/data/travelData';
+import { BLOG_POSTS } from '@/data/travelData';
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = 'https://waseeonthego.com';

@@ -49,7 +49,37 @@ const nextConfig: NextConfig = {
       },
       {
         source: '/travel-europe-on-a-budget',
-        destination: '/blog?category=Food%20%26%20Culture',
+        destination: '/blog?search=Europe',
+        permanent: true,
+      },
+      {
+        source: '/bandarban-hill-trekking-guide',
+        destination: '/blog?search=Bandarban',
+        permanent: true,
+      },
+      {
+        source: '/2026/10/19/a-guide-to-photographing-mountain-landscapes',
+        destination: '/blog?search=mountain%20photography',
+        permanent: true,
+      },
+      {
+        source: '/2026/10/19/cycling-through-the-ancient-temples-of-bagan-myanmar',
+        destination: '/blog?search=Bagan',
+        permanent: true,
+      },
+      {
+        source: '/2026/10/19/wildlife-encounters-in-tanzania-a-guide-to-safari-travel',
+        destination: '/blog?search=Tanzania',
+        permanent: true,
+      },
+      {
+        source: '/2026/10/22/pdfmachine-portable-version-intel-amd-2027',
+        destination: '/blog',
+        permanent: true,
+      },
+      {
+        source: '/contents/:path*',
+        destination: '/blog',
         permanent: true,
       },
       {
@@ -85,6 +115,11 @@ const nextConfig: NextConfig = {
       {
         source: '/tag/cycling',
         destination: '/blog?country=Netherlands',
+        permanent: true,
+      },
+      {
+        source: '/tag/:path*',
+        destination: '/blog',
         permanent: true,
       },
     ];

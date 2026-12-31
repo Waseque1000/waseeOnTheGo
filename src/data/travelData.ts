@@ -116,25 +116,42 @@ export function getRelatedPosts(currentSlug: string, count = 3): Post[] {
   const current = postBySlugMap.get(currentSlug);
   if (!current) return BLOG_POSTS.slice(0, count);
 
-  // Prioritize same country or same category
+  // Prioritize same country, then the region, then the category.
   const sameCountry = BLOG_POSTS.filter(
     (p) => p.location === current.location && p.slug !== currentSlug
   );
-  if (sameCountry.length >= count) {
-    return sameCountry.slice(0, count);
-  }
-
+  const sameRegion = BLOG_POSTS.filter(
+    (p) =>
+      p.region === current.region &&
+      p.slug !== currentSlug &&
+      !sameCountry.includes(p)
+  );
   const sameCategory = BLOG_POSTS.filter(
-    (p) => p.category === current.category && p.slug !== currentSlug && !sameCountry.includes(p)
+    (p) =>
+      p.category === current.category &&
+      p.slug !== currentSlug &&
+      !sameCountry.includes(p) &&
+      !sameRegion.includes(p)
   );
 
-  return [...sameCountry, ...sameCategory].slice(0, count);
+  return [...sameCountry, ...sameRegion, ...sameCategory].slice(0, count);
 }
 
 export function getClusterPosts(location: string, currentSlug: string, count = 6): Post[] {
-  return BLOG_POSTS.filter(
+  const current = postBySlugMap.get(currentSlug);
+  const sameLocation = BLOG_POSTS.filter(
     (p) => p.location.toLowerCase() === location.toLowerCase() && p.slug !== currentSlug
-  ).slice(0, count);
+  );
+  if (!current) return sameLocation.slice(0, count);
+
+  const sameRegion = BLOG_POSTS.filter(
+    (p) =>
+      p.region === current.region &&
+      p.slug !== currentSlug &&
+      !sameLocation.includes(p)
+  );
+
+  return [...sameLocation, ...sameRegion].slice(0, count);
 }
 
 export function getPrevNextPosts(currentSlug: string): { prev?: Post; next?: Post; totalInCluster: number } {
