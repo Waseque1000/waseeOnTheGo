@@ -25,9 +25,21 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: `${baseUrl}/about`,
-      lastModified: new Date('2026-11-04'),
+      lastModified: new Date('2026-12-31'),
       changeFrequency: 'monthly',
       priority: 0.7,
+    },
+    {
+      url: `${baseUrl}/editorial-policy`,
+      lastModified: new Date('2026-12-31'),
+      changeFrequency: 'yearly',
+      priority: 0.4,
+    },
+    {
+      url: `${baseUrl}/privacy`,
+      lastModified: new Date('2026-12-31'),
+      changeFrequency: 'yearly',
+      priority: 0.4,
     },
   ];
 

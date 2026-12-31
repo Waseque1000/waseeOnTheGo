@@ -54,10 +54,10 @@ export default function Footer() {
 
         <div className="mt-6 pt-6 border-t border-[var(--outline-variant)]/20 flex flex-col sm:flex-row items-center justify-between text-xs text-[var(--outline)] gap-4">
           <p>© 2026 WaseeOnTheGo. All rights reserved.</p>
-          <div className="flex items-center gap-6">
+          <div className="flex flex-wrap items-center gap-6">
+            <Link href="/editorial-policy" className="hover:text-[var(--primary)] transition-colors">Editorial Policy</Link>
+            <Link href="/privacy" className="hover:text-[var(--primary)] transition-colors">Privacy Policy</Link>
             <span>Ethical Tourism Pledge</span>
-            <span>Leave No Trace</span>
-            <span>Made with Next.js & Tailwind</span>
           </div>
         </div>
       </div>
