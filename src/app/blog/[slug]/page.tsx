@@ -10,9 +10,9 @@ import {
 } from '@/data/travelData';
 import SinglePostClient from '@/components/SinglePostClient';
 
-// Top 35 flagship dispatches generated at build time; others statically generated on demand
+// Featured flagship dispatches generated at build time; others statically generated on demand
 export async function generateStaticParams() {
-  return BLOG_POSTS.slice(0, 35).map((post) => ({
+  return BLOG_POSTS.filter((post) => post.featured).map((post) => ({
     slug: post.slug,
   }));
 }
@@ -39,6 +39,12 @@ export async function generateMetadata({
     alternates: {
       canonical: canonicalUrl,
     },
+    // Index pruning: only featured flagship posts are indexable for now.
+    // Archive posts remain reachable for readers (follow) but stay out of
+    // the index until upgraded and marked featured.
+    robots: post.featured
+      ? { index: true, follow: true }
+      : { index: false, follow: true },
     keywords: [
       post.title,
       post.location,

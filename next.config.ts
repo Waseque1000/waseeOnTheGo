@@ -1,6 +1,9 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  // One canonical URL format: no trailing slash.
+  // /blog/<slug>/ 308-redirects to /blog/<slug>
+  trailingSlash: false,
   turbopack: {
     rules: {
       "*.css": {
@@ -33,6 +36,11 @@ const nextConfig: NextConfig = {
         permanent: true,
       },
       // Legacy /2026/10/19/ WordPress travel posts -> exact 200-OK Next.js guides
+      {
+        source: '/2026/10/19/travel-europe-on-a-budget',
+        destination: '/blog/travel-europe-on-a-budget',
+        permanent: true,
+      },
       {
         source: '/2026/10/19/a-slow-travel-guide-to-kyoto-japan',
         destination: '/blog/kyoto-slow-travel-guide-hidden-temples-zen-gardens',

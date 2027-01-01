@@ -1,11 +1,19 @@
 import React from 'react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { BLOG_POSTS, ALL_COUNTRIES_LIST } from '@/data/travelData';
+import { BLOG_POSTS } from '@/data/travelData';
+
+// Directory lists flagship guides only. Listing all 1,430 archive posts
+// here forced Google to crawl the full templated archive; archive posts
+// are noindex until upgraded and marked featured.
+const FEATURED_POSTS = BLOG_POSTS.filter((post) => post.featured);
+const FEATURED_COUNTRIES = Array.from(
+  new Set(FEATURED_POSTS.map((post) => post.location))
+).sort((a, b) => a.localeCompare(b));
 
 export const metadata: Metadata = {
-  title: 'Complete A–Z Travel Guides & Country Directory',
-  description: `Browse the complete A–Z index of all ${BLOG_POSTS.length}+ travel guides, transport cost audits, itineraries, and destination dispatches across ${ALL_COUNTRIES_LIST.length} countries on WaseeOnTheGo.`,
+  title: 'Flagship Travel Guides & Country Directory',
+  description: `Browse the flagship A–Z index of ${FEATURED_POSTS.length} travel guides, transport cost audits, itineraries, and destination dispatches across ${FEATURED_COUNTRIES.length} countries on WaseeOnTheGo.`,
   alternates: {
     canonical: 'https://waseeonthego.com/directory',
   },
@@ -28,11 +36,11 @@ export default function DirectoryPage() {
     { region: string; posts: typeof BLOG_POSTS }
   >();
 
-  for (const country of ALL_COUNTRIES_LIST) {
+  for (const country of FEATURED_COUNTRIES) {
     groupedByCountry.set(country, { region: '', posts: [] });
   }
 
-  for (const post of BLOG_POSTS) {
+  for (const post of FEATURED_POSTS) {
     const entry = groupedByCountry.get(post.location);
     if (entry) {
       if (!entry.region) entry.region = post.region;
@@ -43,8 +51,8 @@ export default function DirectoryPage() {
   const directoryJsonLd = {
     '@context': 'https://schema.org',
     '@type': 'CollectionPage',
-    name: 'Complete A–Z Travel Guides & Country Directory — WaseeOnTheGo',
-    description: `Complete HTML index of ${BLOG_POSTS.length} travel guides across ${ALL_COUNTRIES_LIST.length} countries.`,
+    name: 'Flagship Travel Guides & Country Directory — WaseeOnTheGo',
+    description: `HTML index of ${FEATURED_POSTS.length} flagship travel guides across ${FEATURED_COUNTRIES.length} countries.`,
     url: 'https://waseeonthego.com/directory',
     isPartOf: {
       '@type': 'WebSite',
@@ -63,15 +71,15 @@ export default function DirectoryPage() {
       {/* Header */}
       <header className="space-y-4 border-b border-[var(--outline-variant)]/30 pb-8">
         <span className="text-xs uppercase font-bold tracking-widest text-[var(--primary)] block">
-          Complete Site Index • {ALL_COUNTRIES_LIST.length} Countries •{' '}
-          {BLOG_POSTS.length} Guides
+          Flagship Guide Index • {FEATURED_COUNTRIES.length} Countries •{' '}
+          {FEATURED_POSTS.length} Guides
         </span>
         <h1 className="font-serif text-4xl sm:text-5xl font-bold text-[var(--on-surface)] tracking-tight">
-          Complete A–Z Country &amp; Travel Dispatch Directory
+          Flagship Country &amp; Travel Dispatch Directory
         </h1>
         <p className="text-sm sm:text-base text-[var(--on-surface-variant)] max-w-3xl leading-relaxed">
-          Every published field dispatch, transport breakdown, hotel cost guide,
-          ferry schedule, and regional itinerary on WaseeOnTheGo—organized
+          Our flagship field dispatches, transport breakdowns, hotel cost
+          guides, and regional itineraries on WaseeOnTheGo—organized
           alphabetically by country for rapid discovery.
         </p>
       </header>
@@ -82,10 +90,10 @@ export default function DirectoryPage() {
         className="p-6 rounded-3xl bg-[var(--surface-container-low)] border border-[var(--outline-variant)]/20 space-y-3"
       >
         <span className="text-xs uppercase font-bold tracking-wider text-[var(--outline)] block">
-          Jump to Country ({ALL_COUNTRIES_LIST.length})
+          Jump to Country ({FEATURED_COUNTRIES.length})
         </span>
         <div className="flex flex-wrap gap-2">
-          {ALL_COUNTRIES_LIST.map((country) => {
+          {FEATURED_COUNTRIES.map((country) => {
             const count = groupedByCountry.get(country)?.posts.length || 0;
             return (
               <a
@@ -105,7 +113,7 @@ export default function DirectoryPage() {
 
       {/* Country Sections */}
       <div className="space-y-10">
-        {ALL_COUNTRIES_LIST.map((country) => {
+        {FEATURED_COUNTRIES.map((country) => {
           const entry = groupedByCountry.get(country);
           if (!entry || entry.posts.length === 0) return null;
           return (

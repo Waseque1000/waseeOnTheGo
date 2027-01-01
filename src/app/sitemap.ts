@@ -49,7 +49,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
   ];
 
-  const postPages: MetadataRoute.Sitemap = BLOG_POSTS.map((post) => {
+  // Hero-only sitemap: featured posts are the indexable flagship set.
+  // The remaining archive posts stay live but are noindex,follow
+  // (see generateMetadata in blog/[slug]/page.tsx) until upgraded.
+  const postPages: MetadataRoute.Sitemap = BLOG_POSTS.filter(
+    (post) => post.featured
+  ).map((post) => {
     const parsedDate = post.publishedAt ? new Date(post.publishedAt) : null;
     const lastMod =
       parsedDate && !Number.isNaN(parsedDate.getTime())
