@@ -1,10 +1,12 @@
-import React, { Suspense } from 'react';
+import React from 'react';
 import type { Metadata } from 'next';
 import DestinationsClient from '@/components/DestinationsClient';
+import { getDestinationsPageData } from '@/data/travelData';
 
 export const metadata: Metadata = {
   title: 'Global Expedition Map & Travel Destinations',
-  description: 'Interactive world map and directory of 48+ surveyed countries. Find route coordinates, expedition briefs, and linked travel guides across six continents.',
+  description:
+    'Interactive world map and directory of 75+ surveyed countries. Find route coordinates, expedition briefs, and linked travel guides across six continents.',
   alternates: {
     canonical: 'https://waseeonthego.com/destinations',
   },
@@ -16,11 +18,12 @@ export const metadata: Metadata = {
     'balkans travel destinations',
     'alps expeditions',
     'patagonia routes',
-    'southeast asia itineraries'
+    'southeast asia itineraries',
   ],
   openGraph: {
     title: 'Global Expedition Map & Travel Destinations — WaseeOnTheGo',
-    description: 'Interactive world map and directory of surveyed destinations with live GPS telemetry, field briefs, and dispatches.',
+    description:
+      'Interactive world map and directory of 75+ surveyed destinations with GPS telemetry, field briefs, and dispatches.',
     url: 'https://waseeonthego.com/destinations',
     type: 'website',
     images: [
@@ -35,17 +38,23 @@ export const metadata: Metadata = {
   twitter: {
     card: 'summary_large_image',
     title: 'Global Expedition Map & Travel Destinations — WaseeOnTheGo',
-    description: 'Interactive world map and directory of surveyed destinations with live GPS telemetry, field briefs, and dispatches.',
-    images: ['https://images.unsplash.com/photo-1516483638261-f4dbaf036963?auto=format&fit=crop&w=1200&q=80'],
+    description:
+      'Interactive world map and directory of 75+ surveyed destinations with GPS telemetry, field briefs, and dispatches.',
+    images: [
+      'https://images.unsplash.com/photo-1516483638261-f4dbaf036963?auto=format&fit=crop&w=1200&q=80',
+    ],
   },
 };
 
 export default function DestinationsPage() {
+  const { destinations, countriesSummary } = getDestinationsPageData();
+
   const destinationJsonLd = {
     '@context': 'https://schema.org',
-    '@type': 'Place',
+    '@type': 'CollectionPage',
     name: 'WaseeOnTheGo Travel Destinations Directory',
-    description: 'Comprehensive directory and interactive map of 48+ surveyed global travel destinations.',
+    description:
+      'Comprehensive directory and interactive map of 75+ surveyed global travel destinations.',
     url: 'https://waseeonthego.com/destinations',
   };
 
@@ -55,9 +64,10 @@ export default function DestinationsPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(destinationJsonLd) }}
       />
-      <Suspense fallback={<div className="p-10 text-center">Loading expedition map...</div>}>
-        <DestinationsClient />
-      </Suspense>
+      <DestinationsClient
+        destinations={destinations}
+        countriesSummary={countriesSummary}
+      />
     </>
   );
 }

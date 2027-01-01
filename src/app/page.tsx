@@ -1,6 +1,7 @@
-import React, { Suspense } from 'react';
+import React from 'react';
 import type { Metadata } from 'next';
 import HomeClient from '@/components/HomeClient';
+import { getHomeFeedData } from '@/data/travelData';
 
 export async function generateMetadata({
   searchParams,
@@ -12,7 +13,8 @@ export async function generateMetadata({
 
   return {
     title: 'WaseeOnTheGo — Modern Travel Blog, Expeditions & Field Guides',
-    description: 'A wanderlust-inspired, documentary travel blog. Explore 1,420+ slow travel guides, detailed budget breakdowns, and backpacking itineraries across six continents.',
+    description:
+      'A wanderlust-inspired documentary travel blog. Explore 1,430+ slow travel guides, detailed budget breakdowns, and backpacking itineraries across 75+ countries.',
     alternates: {
       canonical: 'https://waseeonthego.com',
     },
@@ -31,7 +33,8 @@ export async function generateMetadata({
     ],
     openGraph: {
       title: 'WaseeOnTheGo — Modern Travel Blog, Expeditions & Field Guides',
-      description: 'Immersive dispatches, slow travel guides, and visual essays from six continents.',
+      description:
+        'Immersive dispatches, slow travel guides, and visual essays across 75+ countries.',
       url: 'https://waseeonthego.com',
       type: 'website',
       images: [
@@ -47,9 +50,13 @@ export async function generateMetadata({
 }
 
 export default function HomePage() {
+  const { postsByCategory, categoryCounts, destinations } = getHomeFeedData();
+
   return (
-    <Suspense fallback={<div className="min-h-screen flex items-center justify-center">Loading expedition journal...</div>}>
-      <HomeClient />
-    </Suspense>
+    <HomeClient
+      postsByCategory={postsByCategory}
+      categoryCounts={categoryCounts}
+      destinations={destinations}
+    />
   );
 }

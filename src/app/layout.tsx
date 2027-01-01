@@ -1,4 +1,3 @@
-import { Suspense } from "react";
 import type { Metadata } from "next";
 import { Playfair_Display, DM_Sans } from "next/font/google";
 import "./globals.css";
@@ -24,7 +23,7 @@ export const metadata: Metadata = {
     default: "WaseeOnTheGo — Travel Blog, Expeditions & Field Guides",
     template: "%s | WaseeOnTheGo",
   },
-  description: "A modern wanderlust-inspired travel blog by Wasee. Discover 1,170+ authentic slow travel guides, detailed budget breakdowns, and backpacking itineraries across 60+ countries.",
+  description: "A modern wanderlust-inspired travel blog by Wasee. Discover 1,430+ authentic slow travel guides, detailed budget breakdowns, and backpacking itineraries across 75+ countries.",
   keywords: [
     "WaseeOnTheGo",
     "travel blog",
@@ -65,7 +64,7 @@ export const metadata: Metadata = {
   },
   openGraph: {
     title: "WaseeOnTheGo — Travel Blog, Expeditions & Field Guides",
-    description: "Stories from the edge of wonder. 1,170+ immersive dispatches, slow travel guides, realistic budget breakdowns, and visual essays.",
+    description: "Stories from the edge of wonder. 1,430+ immersive dispatches, slow travel guides, realistic budget breakdowns, and visual essays.",
     url: "https://waseeonthego.com",
     type: "website",
     locale: "en_US",
@@ -82,7 +81,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "WaseeOnTheGo — Travel Blog, Expeditions & Field Guides",
-    description: "1,170+ immersive dispatches, slow travel guides, and visual essays across 60+ countries.",
+    description: "1,430+ immersive dispatches, slow travel guides, and visual essays across 75+ countries.",
     images: ["https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1200&q=80"],
   },
 };
@@ -138,10 +137,13 @@ export default function RootLayout({
                   "@id": "https://waseeonthego.com/#website",
                   "url": "https://waseeonthego.com",
                   "name": "WaseeOnTheGo",
-                  "description": "A modern wanderlust-inspired travel blog and field journal featuring slow travel guides, detailed itineraries, and realistic cost breakdowns across 60+ countries.",
+                  "description": "A modern wanderlust-inspired travel blog and field journal featuring slow travel guides, detailed itineraries, and realistic cost breakdowns across 75+ countries.",
                   "potentialAction": {
                     "@type": "SearchAction",
-                    "target": "https://waseeonthego.com/blog?search={search_term_string}",
+                    "target": {
+                      "@type": "EntryPoint",
+                      "urlTemplate": "https://waseeonthego.com/blog?search={search_term_string}"
+                    },
                     "query-input": "required name=search_term_string"
                   }
                 },
@@ -162,13 +164,9 @@ export default function RootLayout({
       </head>
       <body className="min-h-screen flex flex-col bg-[var(--surface)] text-[var(--on-surface)]">
         <ThemeProvider>
-          <Suspense fallback={<div className="h-20" />}>
-            <Header />
-          </Suspense>
+          <Header />
           <main className="flex-1 pt-20">
-            <Suspense fallback={<div className="p-10 text-center">Loading expedition dispatch...</div>}>
-              {children}
-            </Suspense>
+            {children}
           </main>
           <Footer />
         </ThemeProvider>

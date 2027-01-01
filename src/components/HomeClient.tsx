@@ -14,7 +14,7 @@ import {
   Camera,
   ArrowUpRight
 } from 'lucide-react';
-import { BLOG_POSTS, DESTINATIONS, INSTAGRAM_POSTS } from '@/data/travelData';
+import { Destination, PostSummary, INSTAGRAM_POSTS } from '@/data/siteConstants';
 
 const HERO_SLIDES = [
   {
@@ -72,7 +72,17 @@ const CATEGORIES = [
   { label: 'Food & Culture', icon: '🍜', filter: 'Food & Culture' },
 ];
 
-export default function HomeClient() {
+interface HomeClientProps {
+  postsByCategory: Record<string, PostSummary[]>;
+  categoryCounts: Record<string, number>;
+  destinations: Destination[];
+}
+
+export default function HomeClient({
+  postsByCategory,
+  categoryCounts,
+  destinations,
+}: HomeClientProps) {
   const [currentSlide, setCurrentSlide] = useState(0);
   const [activeCategory, setActiveCategory] = useState('All');
   const [isVideoModalOpen, setIsVideoModalOpen] = useState(false);
@@ -94,12 +104,13 @@ export default function HomeClient() {
     );
   };
 
-  const filteredPosts = activeCategory === 'All'
-    ? BLOG_POSTS
-    : BLOG_POSTS.filter((p) => p.category === activeCategory);
+  const activePosts =
+    postsByCategory[activeCategory] || postsByCategory['All'] || [];
+  const activeCount =
+    categoryCounts[activeCategory] ?? categoryCounts['All'] ?? 0;
 
-  const coverPost = filteredPosts[0] || BLOG_POSTS[0];
-  const secondaryPosts = filteredPosts.slice(1, 4);
+  const coverPost = activePosts[0];
+  const secondaryPosts = activePosts.slice(1, 4);
 
   return (
     <div className="flex flex-col w-full -mt-20">
@@ -223,7 +234,7 @@ export default function HomeClient() {
           </div>
           <div className="hidden md:flex items-center gap-2 text-xs text-[var(--on-surface-variant)] shrink-0 font-medium">
             <span className="w-2 h-2 rounded-full bg-[var(--primary)]" />
-            <span>{filteredPosts.length} Archival Field Notes Found</span>
+            <span>{activeCount} Archival Field Notes Found</span>
           </div>
         </div>
       </section>
@@ -285,7 +296,7 @@ export default function HomeClient() {
 
         {/* Bento Grid */}
         <div className="grid grid-cols-1 md:grid-cols-12 gap-6">
-          {DESTINATIONS.slice(0, 4).map((dest, i) => {
+          {destinations.slice(0, 4).map((dest, i) => {
             const isWide = i === 0 || i === 3;
             return (
               <div
@@ -357,13 +368,21 @@ export default function HomeClient() {
               Latest Long-Form Dispatches
             </h2>
           </div>
-          <Link
-            href="/blog"
-            className="inline-flex items-center gap-1.5 text-sm font-semibold text-[var(--primary)] hover:text-[var(--primary-container)] group transition-colors"
-          >
-            <span>View all archival entries</span>
-            <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
-          </Link>
+          <div className="flex flex-wrap items-center gap-4">
+            <Link
+              href="/directory"
+              className="inline-flex items-center gap-1.5 text-sm font-medium text-[var(--on-surface-variant)] hover:text-[var(--primary)] transition-colors"
+            >
+              <span>A–Z Directory (75+ Countries)</span>
+            </Link>
+            <Link
+              href="/blog"
+              className="inline-flex items-center gap-1.5 text-sm font-semibold text-[var(--primary)] hover:text-[var(--primary-container)] group transition-colors"
+            >
+              <span>View all archival entries</span>
+              <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
+            </Link>
+          </div>
         </div>
 
         {/* Magazine Split */}
@@ -511,12 +530,12 @@ export default function HomeClient() {
                 Field Telemetry & Moments
               </h3>
               <p className="text-xs text-[var(--on-surface-variant)]">
-                Follow @elenarostova_fieldlogs on Instagram
+                Follow @waseeonthego on Instagram
               </p>
             </div>
           </div>
           <a
-            href="https://instagram.com"
+            href="https://instagram.com/waseeonthego"
             target="_blank"
             rel="noopener noreferrer"
             className="hidden sm:inline-flex items-center gap-1.5 text-xs font-bold text-[var(--primary)] hover:underline"

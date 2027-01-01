@@ -18,6 +18,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.9,
     },
     {
+      url: `${baseUrl}/directory`,
+      lastModified: new Date('2026-12-31'),
+      changeFrequency: 'daily',
+      priority: 0.9,
+    },
+    {
       url: `${baseUrl}/destinations`,
       lastModified: new Date('2026-12-31'),
       changeFrequency: 'weekly',

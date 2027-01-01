@@ -16,6 +16,7 @@ export default function Header() {
     { label: 'Home', href: '/' },
     { label: 'Blog', href: '/blog' },
     { label: 'Destinations', href: '/destinations' },
+    { label: 'Directory', href: '/directory' },
     { label: 'About & Story', href: '/about' },
   ];
 

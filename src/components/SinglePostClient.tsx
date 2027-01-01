@@ -18,7 +18,7 @@ import {
   Copy,
   Check
 } from 'lucide-react';
-import { Post, getRelatedPosts, getClusterPosts, getPrevNextPosts } from '@/data/travelData';
+import { Post, PostSummary } from '@/data/siteConstants';
 import BannerAd320x50 from '@/components/BannerAd320x50';
 
 interface Comment {
@@ -30,7 +30,23 @@ interface Comment {
   likes: number;
 }
 
-export default function SinglePostClient({ post }: { post: Post }) {
+interface SinglePostClientProps {
+  post: Post;
+  relatedPosts: PostSummary[];
+  clusterPosts: PostSummary[];
+  prevPost?: PostSummary;
+  nextPost?: PostSummary;
+  totalInCluster: number;
+}
+
+export default function SinglePostClient({
+  post,
+  relatedPosts,
+  clusterPosts,
+  prevPost,
+  nextPost,
+  totalInCluster,
+}: SinglePostClientProps) {
   const progressBarRef = useRef<HTMLDivElement>(null);
   const [copiedLink, setCopiedLink] = useState(false);
   const [isBookmarked, setIsBookmarked] = useState(false);
@@ -54,11 +70,6 @@ export default function SinglePostClient({ post }: { post: Post }) {
   ]);
   const [newCommentName, setNewCommentName] = useState('');
   const [newCommentText, setNewCommentText] = useState('');
-
-  // Sibling related posts with relevant context
-  const relatedPosts = getRelatedPosts(post.slug, 3);
-  const clusterPosts = getClusterPosts(post.location, post.slug, 6);
-  const { prev: prevPost, next: nextPost, totalInCluster } = getPrevNextPosts(post.slug);
 
   // Ultra-smooth, GPU-accelerated reading progress bar with lerp physics (zero React re-renders)
   useEffect(() => {

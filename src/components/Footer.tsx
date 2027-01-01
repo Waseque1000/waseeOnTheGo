@@ -31,6 +31,7 @@ export default function Footer() {
               <li><Link href="/" className="hover:text-[var(--primary)] transition-colors">Home Dispatches</Link></li>
               <li><Link href="/blog" className="hover:text-[var(--primary)] transition-colors">Complete Journal</Link></li>
               <li><Link href="/destinations" className="hover:text-[var(--primary)] transition-colors">Destinations & Atlas</Link></li>
+              <li><Link href="/directory" className="hover:text-[var(--primary)] transition-colors">All Guides Directory (A–Z)</Link></li>
               <li><Link href="/about" className="hover:text-[var(--primary)] transition-colors">About Wasee</Link></li>
             </ul>
           </div>

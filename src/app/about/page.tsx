@@ -1,4 +1,4 @@
-import React, { Suspense } from 'react';
+import React from 'react';
 import type { Metadata } from 'next';
 import AboutClient from '@/components/AboutClient';
 
@@ -61,9 +61,7 @@ export default function AboutPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(authorJsonLd) }}
       />
-      <Suspense fallback={<div className="p-10 text-center">Loading expedition story...</div>}>
-        <AboutClient />
-      </Suspense>
+      <AboutClient />
     </>
   );
 }

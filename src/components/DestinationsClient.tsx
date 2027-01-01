@@ -12,16 +12,24 @@ import {
   CheckCircle2,
   Sparkles
 } from 'lucide-react';
-import { DESTINATIONS, BLOG_POSTS } from '@/data/travelData';
+import { DestinationWithGuides } from '@/data/siteConstants';
 
-const CONTINENTS = ['All', 'Europe', 'Asia', 'South America', 'Africa'];
+const CONTINENTS = ['All', 'Europe', 'Asia', 'South America', 'Africa', 'North America', 'Oceania'];
 
-export default function DestinationsClient() {
+interface DestinationsClientProps {
+  destinations: DestinationWithGuides[];
+  countriesSummary: { country: string; region: string; count: number }[];
+}
+
+export default function DestinationsClient({
+  destinations,
+  countriesSummary,
+}: DestinationsClientProps) {
   const [selectedContinent, setSelectedContinent] = useState('All');
-  const [activePin, setActivePin] = useState(DESTINATIONS[0]);
+  const [activePin, setActivePin] = useState(destinations[0]);
   const [search, setSearch] = useState('');
 
-  const filteredDestinations = DESTINATIONS.filter((d) => {
+  const filteredDestinations = destinations.filter((d) => {
     const matchesContinent =
       selectedContinent === 'All' || d.continent === selectedContinent;
     const matchesSearch =
@@ -106,7 +114,7 @@ export default function DestinationsClient() {
           </svg>
 
           {/* Interactive Pins on Map (Positioned by lat/lng percentages) */}
-          {DESTINATIONS.map((dest) => {
+          {destinations.map((dest) => {
             // Mapping lat (-90 to 90) -> (100% to 0%), lng (-180 to 180) -> (0% to 100%)
             const topPct = `${((90 - dest.lat) / 180) * 100}%`;
             const leftPct = `${((dest.lng + 180) / 360) * 100}%`;
@@ -294,7 +302,7 @@ export default function DestinationsClient() {
                       Featured Field Guides
                     </span>
                     <div className="space-y-1.5">
-                      {BLOG_POSTS.filter((p) => p.location.toLowerCase().includes(dest.country.toLowerCase())).slice(0, 2).map((guide) => (
+                      {dest.featuredGuides.slice(0, 2).map((guide) => (
                         <Link
                           key={guide.id}
                           href={`/blog/${guide.slug}`}
@@ -320,7 +328,7 @@ export default function DestinationsClient() {
                     <Navigation className="w-3.5 h-3.5" /> Locate on Map
                   </button>
                   <Link
-                    href={`/blog?search=${encodeURIComponent(dest.country)}`}
+                    href={`/blog?country=${encodeURIComponent(dest.country)}`}
                     className="inline-flex items-center gap-1 px-4 py-2 rounded-full bg-[var(--primary)] hover:bg-[var(--primary-container)] text-white text-xs font-semibold transition-colors"
                   >
                     View Dispatches <ArrowRight className="w-3.5 h-3.5" />
@@ -328,6 +336,43 @@ export default function DestinationsClient() {
                 </div>
               </div>
             </div>
+          ))}
+        </div>
+      </section>
+
+      {/* 4. COMPLETE COUNTRY HUB INDEX (SSR INTERNAL LINKING) */}
+      <section className="p-8 rounded-3xl bg-[var(--surface-container-low)] border border-[var(--outline-variant)]/20 space-y-6">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+          <div>
+            <span className="text-xs uppercase font-bold tracking-widest text-[var(--primary)] block mb-1">
+              Country-by-Country Index
+            </span>
+            <h2 className="font-serif text-2xl sm:text-3xl font-bold text-[var(--on-surface)]">
+              All {countriesSummary.length} Surveyed Countries &amp; Territories
+            </h2>
+          </div>
+          <Link
+            href="/directory"
+            className="text-xs font-bold text-[var(--primary)] hover:underline inline-flex items-center gap-1"
+          >
+            Open Complete A–Z Article Directory <ArrowRight className="w-3.5 h-3.5" />
+          </Link>
+        </div>
+
+        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-2.5">
+          {countriesSummary.map((item) => (
+            <Link
+              key={item.country}
+              href={`/blog?country=${encodeURIComponent(item.country)}`}
+              className="px-3.5 py-2.5 rounded-xl bg-[var(--surface)] border border-[var(--outline-variant)]/20 hover:border-[var(--primary)] flex items-center justify-between text-xs transition-colors group"
+            >
+              <span className="font-medium text-[var(--on-surface)] group-hover:text-[var(--primary)] truncate pr-2">
+                {item.country}
+              </span>
+              <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-[var(--surface-container)] text-[var(--outline)] shrink-0">
+                {item.count}
+              </span>
+            </Link>
           ))}
         </div>
       </section>

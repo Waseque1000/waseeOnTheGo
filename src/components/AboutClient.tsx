@@ -12,13 +12,13 @@ import {
   Compass,
   ArrowRight
 } from 'lucide-react';
-import { CURRENT_AUTHOR, TIMELINE_EVENTS } from '@/data/travelData';
+import { CURRENT_AUTHOR, TIMELINE_EVENTS } from '@/data/siteConstants';
 import confetti from 'canvas-confetti';
 
 const STATS = [
-  { value: "48", label: "Countries Surveyed", icon: Globe },
+  { value: "75+", label: "Countries Surveyed", icon: Globe },
   { value: "148,000+", label: "Expedition Miles", icon: Compass },
-  { value: "148", label: "Field Dispatches Published", icon: Camera },
+  { value: "1,430+", label: "Field Dispatches Published", icon: Camera },
   { value: "12", label: "Years of Slow Journalism", icon: Award },
 ];
 

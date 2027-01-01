@@ -21,8 +21,11 @@ const submitAll = process.argv.includes('--all');
 const staticUrls = [
   `https://${HOST}/`,
   `https://${HOST}/blog`,
+  `https://${HOST}/directory`,
   `https://${HOST}/destinations`,
   `https://${HOST}/about`,
+  `https://${HOST}/editorial-policy`,
+  `https://${HOST}/privacy`,
 ];
 
 const prioritySlugs = [

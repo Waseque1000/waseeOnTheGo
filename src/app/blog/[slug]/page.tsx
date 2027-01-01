@@ -1,7 +1,13 @@
 import React from 'react';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import { BLOG_POSTS, getPostBySlug } from '@/data/travelData';
+import {
+  BLOG_POSTS,
+  getPostBySlug,
+  getRelatedPostSummaries,
+  getClusterPostSummaries,
+  getPrevNextPostSummaries,
+} from '@/data/travelData';
 import SinglePostClient from '@/components/SinglePostClient';
 
 // Top 35 flagship dispatches generated at build time; others statically generated on demand
@@ -182,13 +188,28 @@ export default async function Page({
     ],
   };
 
+  const relatedPosts = getRelatedPostSummaries(post.slug, 3);
+  const clusterPosts = getClusterPostSummaries(post.location, post.slug, 6);
+  const {
+    prev: prevPost,
+    next: nextPost,
+    totalInCluster,
+  } = getPrevNextPostSummaries(post.slug);
+
   return (
     <>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <SinglePostClient post={post} />
+      <SinglePostClient
+        post={post}
+        relatedPosts={relatedPosts}
+        clusterPosts={clusterPosts}
+        prevPost={prevPost}
+        nextPost={nextPost}
+        totalInCluster={totalInCluster}
+      />
     </>
   );
 }
